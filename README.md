@@ -14,9 +14,16 @@
 ```csharp
 public class VeyselKus
 {
-    public string   Rol    => "Bilgisayar Mühendisliği Öğrencisi (2. Sınıf)";
-    public string   Odak   => "Backend Geliştirme & Veritabanı Mimarisi";
-    public string[] Ilgi   => new[] { "İlişkisel Modelleme", "SQL Optimizasyonu", "Kuantum Hesaplama", "Görüntü İşleme" , "Otonom Sistemler" };
+    public string  Rol  => "Bilgisayar Mühendisliği Öğrencisi (2. Sınıf)";
+    public string  Odak => "Backend Geliştirme & Veritabanı Mimarisi";
+    public string[] Ilgi => new[] 
+    { 
+        "İlişkisel Modelleme", 
+        "SQL Optimizasyonu", 
+        "Kuantum Hesaplama", 
+        "Görüntü İşleme" , 
+        "Otonom Sistemler"
+    };
     public string[] Suanda => new[]
     {
         "C# / .NET ve MSSQL ile web uygulamaları geliştiriyorum",
