@@ -43,14 +43,19 @@ public class VeyselKus
 ## 🛠️ Teknolojiler
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=cs,dotnet,c,cpp,py,js,ts&perline=7" />
+  <img src="https://skillicons.dev/icons?i=cs,dotnet,c,cpp,py,dart,js,ts&perline=8" />
   <br/><br/>
   <img src="https://skillicons.dev/icons?i=html,css,bootstrap,react,mysql,postman,git&perline=7" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/MSSQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" />
+  <img src="https://img.shields.io/badge/ASP.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
   <img src="https://img.shields.io/badge/ASP.NET%20MVC-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
+  <img src="https://img.shields.io/badge/ASP.NET%20Web%20API-6DB33F?style=for-the-badge&logo=swagger&logoColor=white" />
+  <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" />
+  <br/>
+  <img src="https://img.shields.io/badge/MSSQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" />
+  <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" />
   <img src="https://img.shields.io/badge/Qiskit-6929C4?style=for-the-badge&logo=qiskit&logoColor=white" />
 </p>
 
