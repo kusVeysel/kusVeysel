@@ -14,16 +14,20 @@
 ```csharp
 public class VeyselKus
 {
-    public string Rol        => "Bilgisayar Mühendisliği Öğrencisi (2. Sınıf)";
-    public string Odak       => "Backend Geliştirme & Veritabanı Mimarisi";
-    public string[] İlgi     => new[] { "İlişkisel Modelleme", "SQL Optimizasyonu", "Kuantum Hesaplama" };
-    public string Şuanda     => "C# / .NET ve MSSQL ile web uygulamaları geliştiriyorum";
+    public string   Rol    => "Bilgisayar Mühendisliği Öğrencisi (2. Sınıf)";
+    public string   Odak   => "Backend Geliştirme & Veritabanı Mimarisi";
+    public string[] Ilgi   => new[] { "İlişkisel Modelleme", "SQL Optimizasyonu", "Kuantum Hesaplama" };
+    public string[] Suanda => new[]
+    {
+        "C# / .NET ve MSSQL ile web uygulamaları geliştiriyorum",
+        "YOLO ile bot tasarımı ve görüntü işleme üzerine çalışıyorum"
+    };
 }
 ```
 
 - 🎯 Temiz, sürdürülebilir ve ölçeklenebilir **backend** sistemleri kurmayı seviyorum.
 - 🗄️ **İlişkisel veritabanı tasarımı**, normalizasyon ve sorgu optimizasyonu üzerine çalışıyorum.
-- 👁️ **YOLO** ile görüntü işleme ve nesne tespiti üzerine çalışıyorum.
+- 👁️ **YOLO** ile bot tasarımı, görüntü işleme ve nesne tespiti üzerine çalışıyorum.
 - ⚛️ **SSB Kuantum Programlama Hackathonu**'na Python & Qiskit ile katıldım.
 - 📫 Bana ulaşmak için: **kusveysel00@gmail.com**
 
@@ -32,11 +36,31 @@ public class VeyselKus
 ## 🛠️ Teknolojiler
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=cs,dotnet,c,cpp,py,dart,js,ts&perline=8" />
+  <img src="https://skillicons.dev/icons?i=cs" width="48" title="C#" alt="C#" />
+  <img src="https://skillicons.dev/icons?i=dotnet" width="48" title=".NET" alt=".NET" />
+  <img src="https://skillicons.dev/icons?i=c" width="48" title="C" alt="C" />
+  <img src="https://skillicons.dev/icons?i=cpp" width="48" title="C++" alt="C++" />
+  <img src="https://skillicons.dev/icons?i=py" width="48" title="Python" alt="Python" />
+  <img src="https://skillicons.dev/icons?i=dart" width="48" title="Dart" alt="Dart" />
+  <img src="https://skillicons.dev/icons?i=js" width="48" title="JavaScript" alt="JavaScript" />
+  <img src="https://skillicons.dev/icons?i=ts" width="48" title="TypeScript" alt="TypeScript" />
   <br/><br/>
-  <img src="https://skillicons.dev/icons?i=html,css,bootstrap,react,jquery,mysql,postman,git&perline=8" />
+  <img src="https://skillicons.dev/icons?i=html" width="48" title="HTML5" alt="HTML5" />
+  <img src="https://skillicons.dev/icons?i=css" width="48" title="CSS3" alt="CSS3" />
+  <img src="https://skillicons.dev/icons?i=bootstrap" width="48" title="Bootstrap" alt="Bootstrap" />
+  <img src="https://skillicons.dev/icons?i=react" width="48" title="React" alt="React" />
+  <img src="https://skillicons.dev/icons?i=jquery" width="48" title="jQuery" alt="jQuery" />
+  <img src="https://skillicons.dev/icons?i=mysql" width="48" title="MySQL" alt="MySQL" />
+  <img src="https://skillicons.dev/icons?i=postman" width="48" title="Postman" alt="Postman" />
+  <img src="https://skillicons.dev/icons?i=git" width="48" title="Git" alt="Git" />
   <br/><br/>
-  <img src="assets/tech-icons.svg" alt="ASP.NET MVC, Web API (Swagger), JWT, MSSQL, Toastr, YOLO, Qiskit" />
+  <img src="assets/icons/mvc.svg" width="48" title="ASP.NET MVC" alt="ASP.NET MVC" />
+  <img src="assets/icons/webapi.svg" width="48" title="ASP.NET Web API (Swagger)" alt="ASP.NET Web API (Swagger)" />
+  <img src="assets/icons/jwt.svg" width="48" title="JWT" alt="JWT" />
+  <img src="assets/icons/mssql.svg" width="48" title="MSSQL (Microsoft SQL Server)" alt="MSSQL (Microsoft SQL Server)" />
+  <img src="assets/icons/toastr.svg" width="48" title="Toastr" alt="Toastr" />
+  <img src="assets/icons/yolo.svg" width="48" title="YOLO (Görüntü İşleme)" alt="YOLO (Görüntü İşleme)" />
+  <img src="assets/icons/qiskit.svg" width="48" title="Qiskit (Kuantum)" alt="Qiskit (Kuantum)" />
 </p>
 
 ---
@@ -84,7 +108,7 @@ public class VeyselKus
 ## 📊 GitHub İstatistikleri
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=kusVeysel&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&locale=tr" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=kusVeysel&show_icons=true&theme=tokyonight&hide_border=true&locale=tr" />
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kusVeysel&layout=compact&theme=tokyonight&hide_border=true&langs_count=8&locale=tr" />
 </p>
 
@@ -93,7 +117,7 @@ public class VeyselKus
 </p>
 
 <p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=kusVeysel&theme=tokyo-night&hide_border=true&area=true" />
+  <img width="100%" src="https://ghchart.rshah.org/6366f1/kusVeysel" alt="Katkı Grafiği" />
 </p>
 
 <!-- Footer -->
