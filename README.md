@@ -55,6 +55,7 @@ public class VeyselKus
   <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" />
   <br/>
   <img src="https://img.shields.io/badge/MSSQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" />
+  <img src="https://img.shields.io/badge/Toastr-2F96B4?style=for-the-badge&logo=javascript&logoColor=white" />
   <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" />
   <img src="https://img.shields.io/badge/Qiskit-6929C4?style=for-the-badge&logo=qiskit&logoColor=white" />
 </p>
@@ -64,6 +65,21 @@ public class VeyselKus
 ## 🚀 Öne Çıkan Projeler
 
 <table>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🛒 <a href="https://github.com/kusVeysel/ElektronikSatis">Voltix — Elektronik Satış Platformu</a></h3>
+      <p>Katmanlı mimari ve SOLID prensipleriyle geliştirilmiş uçtan uca e-ticaret uygulaması: mağaza vitrini, kısa ömürlü JWT ile korunan yönetim paneli, REST API, gece/gündüz modu ve canlı token sayacı.</p>
+      <a href="https://github.com/kusVeysel/ElektronikSatis"><img src="https://raw.githubusercontent.com/kusVeysel/ElektronikSatis/HEAD/docs/screenshots/panel-dashboard.png" alt="Voltix yönetim paneli" width="100%" /></a>
+      <br/>
+      <img src="https://img.shields.io/badge/ASP.NET%20Core%20MVC-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
+      <img src="https://img.shields.io/badge/Web%20API-6DB33F?style=flat-square&logo=swagger&logoColor=white" />
+      <img src="https://img.shields.io/badge/EF%20Core-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
+      <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" />
+      <img src="https://img.shields.io/badge/MSSQL-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" />
+      <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white" />
+      <img src="https://img.shields.io/badge/Toastr-2F96B4?style=flat-square&logo=javascript&logoColor=white" />
+    </td>
+  </tr>
   <tr>
     <td width="50%" valign="top">
       <h3>💧 <a href="https://github.com/kusVeysel/SuStokTakip">MVC Su Takip</a></h3>
