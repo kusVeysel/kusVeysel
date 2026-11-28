@@ -86,7 +86,7 @@ public class VeyselKus
       <img src="https://img.shields.io/badge/Toastr-2F96B4?style=flat-square&logo=javascript&logoColor=white" />
     </td>
     <td width="50%" valign="top">
-      <h3>💧 <a href="https://github.com/kusVeysel/SuStokTakip">MVC Su Takip</a></h3>
+      <h3>💧 <a href="https://github.com/kusVeysel/SuStokTakip">Su Stok Takip</a></h3>
       <p>C# ASP.NET MVC ve MSSQL ile geliştirilmiş su tüketimi takip web uygulaması.</p>
       <img src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white" />
       <img src="https://img.shields.io/badge/ASP.NET%20MVC-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
