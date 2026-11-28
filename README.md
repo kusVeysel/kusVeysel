@@ -1,27 +1,98 @@
-<h1 align="center">Merhaba 👋, Ben Veysel Kuş</h1>
-<h3 align="center">Bilgisayar Mühendisliği Öğrencisi | Backend & Veritabanı Odaklı Yazılımcı</h3>
+<!-- Header -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Veysel%20Ku%C5%9F&fontSize=52&fontColor=ffffff&fontAlignY=36&desc=Backend%20%26%20Database%20Developer&descAlignY=56&descSize=18" width="100%" />
 
 <p align="center">
-  <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white" />
-  <img src="https://img.shields.io/badge/MSSQL-CC292B?style=for-the-badge&logo=microsoft-sql-server&logoColor=white" />
+  <a href="https://github.com/kusVeysel">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=800&color=4FC3F7&center=true&vCenter=true&width=600&lines=Bilgisayar+M%C3%BChendisli%C4%9Fi+%C3%96%C4%9Frencisi;C%23+%26+.NET+ile+Backend+Geli%C5%9Ftirme;SQL+Veritaban%C4%B1+Mimarisi+%26+Modelleme;Kuantum+Programlama+Merakl%C4%B1s%C4%B1+%E2%9A%9B%EF%B8%8F" alt="Typing SVG" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://linkedin.com/in/veysel-ku%C5%9F"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+  <a href="mailto:kusveysel00@gmail.com"><img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="https://twitter.com/kusveysel01"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" /></a>
+  <a href="https://instagram.com/veyselkusss"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
+  <a href="https://fb.com/kusVeysel"><img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" /></a>
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=kusVeysel&label=Profil%20G%C3%B6r%C3%BCnt%C3%BClenme&color=2c5364&style=flat-square" />
+</p>
+
+---
+
+## 👨‍💻 Hakkımda
+
+```csharp
+public class VeyselKus
+{
+    public string Rol        => "Bilgisayar Mühendisliği Öğrencisi (2. Sınıf)";
+    public string Odak       => "Backend Geliştirme & Veritabanı Mimarisi";
+    public string[] İlgi     => new[] { "İlişkisel Modelleme", "SQL Optimizasyonu", "Kuantum Hesaplama" };
+    public string Şuanda     => "C# / .NET ve MSSQL ile web uygulamaları geliştiriyorum";
+}
+```
+
+- 🎯 Temiz, sürdürülebilir ve ölçeklenebilir **backend** sistemleri kurmayı seviyorum.
+- 🗄️ **İlişkisel veritabanı tasarımı**, normalizasyon ve sorgu optimizasyonu üzerine çalışıyorum.
+- ⚛️ **SSB Kuantum Programlama Hackathonu**'na Python & Qiskit ile katıldım.
+- 📫 Bana ulaşmak için: **kusveysel00@gmail.com**
+
+---
+
+## 🛠️ Teknolojiler
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=cs,dotnet,c,cpp,py,js,ts&perline=7" />
+  <br/><br/>
+  <img src="https://skillicons.dev/icons?i=html,css,bootstrap,react,mysql,postman,git&perline=7" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/MSSQL-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" />
+  <img src="https://img.shields.io/badge/ASP.NET%20MVC-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
   <img src="https://img.shields.io/badge/Qiskit-6929C4?style=for-the-badge&logo=qiskit&logoColor=white" />
 </p>
 
-- 🎓 Bilgisayar Mühendisliği 2. Sınıf Öğrencisiyim.
-- 🚀 **Öne Çıkan Projelerim:**
-  - [MVC Su Takip](https://github.com/kusVeysel/CSharp/tree/main/15-MVC/MVCSuTakip/WebApplication/WebApplication) (C# & MSSQL Web Uygulaması)
-  - [Genel JS Çalışması](https://github.com/kusVeysel/JavaScript/tree/main/proje)
-- 🏆 **Deneyim & Etkinlikler:** SSB Kuantum Programlama Hackathonu (Python & Qiskit)
-- ⚡ **İlgi Alanlarım:** Backend Geliştirme, SQL Veritabanı Mimarisi & İlişkisel Modelleme
-- 📫 **Bana ulaşmak için:** **kusveysel00@gmail.com**
+---
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://twitter.com/kusveysel01" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/twitter.svg" alt="kusveysel01" height="30" width="40" /></a>
-<a href="https://linkedin.com/in/veysel-kuş" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="veysel-kuş" height="30" width="40" /></a>
-<a href="https://fb.com/kusVeysel" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg" alt="kusVeysel" height="30" width="40" /></a>
-<a href="https://instagram.com/veyselkusss" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="veyselkusss" height="30" width="40" /></a>
+## 🚀 Öne Çıkan Projeler
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>💧 <a href="https://github.com/kusVeysel/CSharp/tree/main/15-MVC/MVCSuTakip/WebApplication/WebApplication">MVC Su Takip</a></h3>
+      <p>C# ASP.NET MVC ve MSSQL ile geliştirilmiş su tüketimi takip web uygulaması.</p>
+      <img src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white" />
+      <img src="https://img.shields.io/badge/ASP.NET%20MVC-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
+      <img src="https://img.shields.io/badge/MSSQL-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚡ <a href="https://github.com/kusVeysel/JavaScript/tree/main/proje">JavaScript Çalışmaları</a></h3>
+      <p>Temel ve ileri seviye JavaScript konularını içeren uygulamalı proje derlemesi.</p>
+      <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
+      <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
+      <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
+    </td>
+  </tr>
+</table>
+
+---
+
+## 📊 GitHub İstatistikleri
+
+<p align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=kusVeysel&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&locale=tr" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kusVeysel&layout=compact&theme=tokyonight&hide_border=true&langs_count=8&locale=tr" />
 </p>
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/> </a> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cs/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" alt="csharp" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://dotnet.microsoft.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/dot-net/dot-net-original-wordmark.svg" alt="dotnet" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.microsoft.com/en-us/sql-server" target="_blank" rel="noreferrer"> <img src="https://www.svgrepo.com/show/303229/microsoft-sql-server-logo.svg" alt="mssql" width="40" height="40"/> </a> <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://postman.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="postman" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> <a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a> <a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="40" height="40"/> </a> </p>
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=kusVeysel&theme=tokyonight&hide_border=true&locale=tr" />
+</p>
+
+<p align="center">
+  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=kusVeysel&theme=tokyo-night&hide_border=true&area=true" />
+</p>
+
+<!-- Footer -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" width="100%" />
