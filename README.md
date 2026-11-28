@@ -1,9 +1,9 @@
 <!-- Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Veysel%20Ku%C5%9F&fontSize=52&fontColor=ffffff&fontAlignY=36&desc=Backend%20%26%20Database%20Developer&descAlignY=56&descSize=18" width="100%" />
+<img src="assets/header.svg" width="100%" alt="Veysel Kuş — Backend & Database Developer" />
 
 <p align="center">
   <a href="https://github.com/kusVeysel">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=800&color=4FC3F7&center=true&vCenter=true&width=600&lines=Bilgisayar+M%C3%BChendisli%C4%9Fi+%C3%96%C4%9Frencisi;C%23+%26+.NET+ile+Backend+Geli%C5%9Ftirme;SQL+Veritaban%C4%B1+Mimarisi+%26+Modelleme;Kuantum+Programlama+Merakl%C4%B1s%C4%B1+%E2%9A%9B%EF%B8%8F" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=800&color=4FC3F7&center=true&vCenter=true&width=600&lines=Bilgisayar+M%C3%BChendisli%C4%9Fi+%C3%96%C4%9Frencisi;C%23+%26+.NET+ile+Backend+Geli%C5%9Ftirme;SQL+Veritaban%C4%B1+Mimarisi+%26+Modelleme;YOLO+ile+G%C3%B6r%C3%BCnt%C3%BC+%C4%B0%C5%9Fleme;Kuantum+Programlama+Merakl%C4%B1s%C4%B1+%E2%9A%9B%EF%B8%8F" alt="Typing SVG" />
   </a>
 </p>
 
@@ -97,4 +97,4 @@ public class VeyselKus
 </p>
 
 <!-- Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" width="100%" />
+<img src="assets/footer.svg" width="100%" />
