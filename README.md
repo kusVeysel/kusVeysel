@@ -103,7 +103,7 @@ public class VeyselKus
       <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
     </td>
     <td width="50%" valign="top">
-      <h3>⚛️ <a href="https://github.com/kusVeysel/KunatumProgramlama">Kuantum Programlama</a></h3>
+      <h3>⚛️ <a href="https://github.com/kusVeysel/KuantumProgramlama">Kuantum Programlama</a></h3>
       <p>Python ve Qiskit ile kuantum hesaplama: tek/çok kübitli kapılar ve Deutsch-Jozsa, Bernstein-Vazirani, Simon, Grover, QFT, QPE, Shor algoritmaları.</p>
       <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
       <img src="https://img.shields.io/badge/Qiskit-6929C4?style=flat-square&logo=qiskit&logoColor=white" />
