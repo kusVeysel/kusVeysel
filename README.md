@@ -79,6 +79,7 @@ public class VeyselKus
     <td width="50%" valign="top">
       <h3>🛒 <a href="https://github.com/kusVeysel/ElektronikSatis">Voltix — Elektronik Satış</a></h3>
       <p>Katmanlı mimari ve SOLID prensipleriyle geliştirilmiş e-ticaret uygulaması: mağaza vitrini, JWT ile korunan yönetim paneli ve REST API.</p>
+      <img src="https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white" />
       <img src="https://img.shields.io/badge/ASP.NET%20Core%20MVC-512BD4?style=flat-square&logo=dotnet&logoColor=white" />
       <img src="https://img.shields.io/badge/Web%20API-6DB33F?style=flat-square&logo=swagger&logoColor=white" />
       <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" />
@@ -96,11 +97,12 @@ public class VeyselKus
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>⚡ <a href="https://github.com/kusVeysel/JavaScript/tree/main/proje">JavaScript Çalışmaları</a></h3>
+      <h3>⚡ <a href="https://github.com/kusVeysel/ManavSepeti">Manav Sepeti</a></h3>
       <p>Temel ve ileri seviye JavaScript konularını içeren uygulamalı proje derlemesi.</p>
       <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
       <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
       <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
+      <img src="https://img.shields.io/badge/Toastr-2F96B4?style=flat-square&logo=javascript&logoColor=white" />
     </td>
     <td width="50%" valign="top">
       <h3>⚛️ <a href="https://github.com/kusVeysel/KuantumProgramlama">Kuantum Programlama</a></h3>
