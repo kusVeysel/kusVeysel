@@ -97,7 +97,7 @@ public class VeyselKus
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>⚡ <a href="https://github.com/kusVeysel/ManavSepeti">Manav Sepeti</a></h3>
+      <h3>🍏 <a href="https://github.com/kusVeysel/ManavSepeti">Manav Sepeti</a></h3>
       <p>Temel ve ileri seviye JavaScript konularını içeren uygulamalı proje derlemesi.</p>
       <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
       <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
