@@ -111,6 +111,29 @@ public class VeyselKus
       <img src="https://img.shields.io/badge/Qiskit-6929C4?style=flat-square&logo=qiskit&logoColor=white" />
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>👺 <a href="https://github.com/kusVeysel/CocGanimetBotu">CocGanimetBotu</a></h3>
+      <p>Clash of Clans için görüntü işlemeye dayalı otonom ganimet botu: ekran tanıma, OCR ile ganimet okuma, durum makinesiyle rakip arama → saldırı → köye dönüş döngüsü. 400+ canlı saldırı, saatte ~50M altın+iksir.</p>
+      <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
+      <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" />
+      <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" />
+      <img src="https://img.shields.io/badge/ADB-3DDC84?style=flat-square&logo=android&logoColor=white" />
+      <img src="https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white" />
+      <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" />
+    </td>
+    <td width="50%" valign="top">
+      <h3>🤖 <a href="https://github.com/kusVeysel/Otomasyon">Otomasyon — OtonomSistem</a></h3>
+      <p>Local-first ve zero-trust ilkeli, sürükle-bırak iş akışı otomasyon motoru: zamanlayıcı, webhook, şifreli kasa, yalıtılmış kod ortamı, yapay zekâ ajanları (Ollama/LLM), PDF ve görsel anlama.</p>
+      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+      <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
+      <img src="https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white" />
+      <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
+      <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" />
+      <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" />
+      <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" />
+    </td>
+  </tr>
 </table>
 
 ---
