@@ -19,7 +19,6 @@ ornek veri kullanilir.
 """
 import base64
 import datetime as dt
-import hashlib
 import io
 import itertools
 import json
@@ -39,8 +38,7 @@ CONFIG = {
     "hero_word": "VEYSEL",
     "full_name": "Veysel Kuş",
     "tagline": "Backend & Veritabanı Geliştiricisi",
-    "sub": "Bilgisayar Mühendisliği öğrencisi",
-    "hero_pills": ["C# / .NET", "MSSQL", "YOLO", "Qiskit"],
+    "sub": "Bilgisayar Mühendisliği 2. sınıf öğrencisi",
     # git log tarzinda "hakkimda" satirlari (en yeni en ustte)
     "about": [
         "C# / .NET ve MSSQL ile web uygulamaları geliştiriyor",
@@ -48,15 +46,19 @@ CONFIG = {
         "SSB Kuantum Programlama Hackathonu'na Python & Qiskit ile katıldı",
         "ilişkisel modelleme ve SQL optimizasyonu üzerine çalışıyor",
         "temiz, sürdürülebilir ve ölçeklenebilir backend sistemleri kuruyor",
-        "init: Bilgisayar Mühendisliği öğrencisi, backend & veritabanı odaklı",
+        "init: Bilgisayar Mühendisliği 2. sınıf öğrencisi, backend & veritabanı odaklı",
     ],
+    # ayni aileden olanlar yan yana; her satir bir grup (8 sutun)
     "stack": [
-        ("@cs", "C#"), ("@dotnet", ".NET"), ("@c", "C"), ("@cpp", "C++"),
-        ("@py", "Python"), ("@dart", "Dart"), ("@js", "JavaScript"), ("@ts", "TypeScript"),
-        ("@html", "HTML5"), ("@css", "CSS3"), ("@bootstrap", "Bootstrap"), ("@react", "React"),
-        ("@jquery", "jQuery"), ("@mysql", "MySQL"), ("@postman", "Postman"), ("@git", "Git"),
-        ("@mvc", "ASP.NET MVC"), ("@webapi", "Web API"), ("@jwt", "JWT"), ("@mssql", "MSSQL"),
-        ("@toastr", "Toastr"), ("@yolo", "YOLO"), ("@qiskit", "Qiskit"),
+        # backend
+        ("@cs", "C#"), ("@dotnet", ".NET"), ("@mvc", "ASP.NET MVC"), ("@webapi", "Web API"),
+        ("@jwt", "JWT"), ("@mssql", "MSSQL"), ("@mysql", "MySQL"), ("@postman", "Postman"),
+        # diller, mobil, yapay zeka
+        ("@c", "C"), ("@cpp", "C++"), ("@py", "Python"), ("@yolo", "YOLO"),
+        ("@qiskit", "Qiskit"), ("@dart", "Dart"), ("@flutter", "Flutter"), ("@git", "Git"),
+        # web arayuz
+        ("@js", "JavaScript"), ("@ts", "TypeScript"), ("@react", "React"), ("@jquery", "jQuery"),
+        ("@html", "HTML5"), ("@css", "CSS3"), ("@bootstrap", "Bootstrap"), ("@toastr", "Toastr"),
     ],
     "projects": [
         {"name": "ElektronikSatis", "title": "Voltix — Elektronik Satış",
@@ -85,25 +87,27 @@ THEMES = {
     "light": {
         "bg1": "#f3f7ff", "bg2": "#f5f0ff", "bg3": "#fff8e6",
         "text": "#16213e", "dim": "#5e6b8a",
-        "blue": "#2f6bff", "purple": "#8b5cf6", "gold": "#f5b301",
-        "blue_t": "#1f4fd1", "purple_t": "#6d3fe0", "gold_t": "#a86a00",
-        "tile": "#ffffff", "empty": "#dfe6f5", "ext": "#4b36b8",
-        "blob": .30, "edge": .55, "shadow": "#3b2fa0", "shadow_op": .22,
+        "blue": "#2f6bff", "sky": "#5aa9ff", "purple": "#8b7cf6", "gold": "#f2c14e",
+        "blue_t": "#1f4fd1", "purple_t": "#5b4bd6", "gold_t": "#a86a00",
+        "tile": "#ffffff", "empty": "#dfe6f5", "ext": "#1c3aa8",
+        "face1": "#ffffff", "face2": "#e9f0ff", "side": .45, "gloss": .55,
+        "blob": .26, "edge": .5, "shadow": "#3b2fa0", "shadow_op": .22,
         # portre: golge -> isik
-        "levels": ["#1d2a7a", "#2f5bea", "#6c4ee8", "#a98bfa", "#f6c343"],
+        "levels": ["#14246b", "#1f45c4", "#2f6bff", "#6f9bff", "#b9cdff"],
         # katki sehri: bos, 1..4
-        "sky0": "#e3e9f6", "sky": ["#a9c8ff", "#4f86ff", "#8b5cf6", "#f5b301"],
+        "sky0": "#e3e9f6", "bars": ["#b4cdff", "#79a3ff", "#3f78ff", "#7b6cf0"],
         "plate": "#eef1fb",
     },
     "dark": {
         "bg1": "#0f1a3d", "bg2": "#1b1546", "bg3": "#2a1f3d",
         "text": "#e8edff", "dim": "#9aa6cf",
-        "blue": "#4f86ff", "purple": "#a07cff", "gold": "#ffc83d",
-        "blue_t": "#7ea6ff", "purple_t": "#b9a0ff", "gold_t": "#ffd36b",
-        "tile": "#1a2552", "empty": "#25305e", "ext": "#2c2184",
-        "blob": .42, "edge": .6, "shadow": "#000020", "shadow_op": .45,
-        "levels": ["#22307e", "#3a6dff", "#7d5cff", "#b9a0ff", "#ffd166"],
-        "sky0": "#26315f", "sky": ["#3557c4", "#4f86ff", "#9b7bff", "#ffc83d"],
+        "blue": "#4f86ff", "sky": "#7cc0ff", "purple": "#9a8cff", "gold": "#f2c14e",
+        "blue_t": "#8fb2ff", "purple_t": "#b9adff", "gold_t": "#ffd36b",
+        "tile": "#1a2552", "empty": "#25305e", "ext": "#1a2c86",
+        "face1": "#26346e", "face2": "#18224d", "side": .6, "gloss": .07,
+        "blob": .36, "edge": .55, "shadow": "#000020", "shadow_op": .45,
+        "levels": ["#1c2c78", "#2f5fe0", "#4f86ff", "#8fb0ff", "#d6e2ff"],
+        "sky0": "#26315f", "bars": ["#2f4fb0", "#3f6fe8", "#5f8fff", "#9a8cff"],
         "plate": "#1a2350",
     },
 }
@@ -114,14 +118,14 @@ MONO = "'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono'
 W = 860  # tum SVG'lerin genisligi
 
 
-def acc(i):
-    """Sirayla mavi, mor, altin."""
-    return (T["blue"], T["purple"], T["gold"])[i % 3]
+def acc(i=0):
+    """Vurgu rengi: her yerde mavi (mor ve sari yalnizca arka planda ve ufak detaylarda)."""
+    return T["blue"]
 
 
-def acc_t(i):
-    """Yazi icin okunakli tonu."""
-    return (T["blue_t"], T["purple_t"], T["gold_t"])[i % 3]
+def acc_t(i=0):
+    """Vurgu renginin yazi icin okunakli tonu."""
+    return T["blue_t"]
 
 
 def shade(hex_color, k):
@@ -152,9 +156,7 @@ text{font-family:%(sans)s;}
 .b1{animation:d1 14s ease-in-out infinite alternate;}
 .b2{animation:d2 18s ease-in-out infinite alternate;}
 .b3{animation:d3 11s ease-in-out infinite alternate;}
-.w1{animation:wave 10s linear infinite;}
-.w2{animation:wave 15s linear infinite reverse;}
-.w3{animation:wave 7s linear infinite;}
+.sd{transform-box:fill-box;transform-origin:center;animation:sd 3.4s ease-in-out infinite;}
 @keyframes pop{0%%{opacity:0;transform:scale(.2)}100%%{opacity:1;transform:scale(1)}}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes drop{0%%{opacity:0;transform:translateY(-28px)}100%%{opacity:1;transform:none}}
@@ -167,10 +169,10 @@ text{font-family:%(sans)s;}
 @keyframes d1{to{transform:translate(70px,30px) scale(1.18)}}
 @keyframes d2{to{transform:translate(-80px,25px) scale(.88)}}
 @keyframes d3{to{transform:translate(50px,-40px) scale(1.22)}}
-@keyframes wave{to{transform:translateX(-%(half)dpx)}}
+@keyframes sd{0%%,100%%{transform:scale(1)}50%%{transform:scale(.78);opacity:.45}}
 @media (prefers-reduced-motion:reduce){
 .c,.f,.dr,.r,.g,.gv{animation:none;opacity:1;transform:none}
-.bob,.pulse,.blink,.b1,.b2,.b3,.w1,.w2,.w3{animation:none}}
+.bob,.pulse,.blink,.b1,.b2,.b3,.sd{animation:none}}
 """
 
 
@@ -178,18 +180,19 @@ def svg_open(h, w=W):
     t = T
     tgw = round(w * 0.7)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
-<style>{CSS % {"sans": SANS, "mono": MONO, "half": W // 2}}</style>
+<style>{CSS % {"sans": SANS, "mono": MONO}}</style>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t['bg1']}"/><stop offset=".55" stop-color="{t['bg2']}"/><stop offset="1" stop-color="{t['bg3']}"/></linearGradient>
-<linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t['blue']}"/><stop offset=".5" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['gold']}"/></linearGradient>
-<linearGradient id="bdv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t['gold']}"/><stop offset=".45" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['blue']}"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t['blue']}"/><stop offset=".6" stop-color="{t['blue']}"/><stop offset=".85" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['gold']}"/></linearGradient>
+<linearGradient id="bdv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t['purple']}"/><stop offset=".4" stop-color="{t['blue']}"/><stop offset="1" stop-color="{t['blue']}"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t['face1']}"/><stop offset="1" stop-color="{t['face2']}"/></linearGradient>
 <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{tgw}" y2="0" spreadMethod="repeat">
-<stop offset="0" stop-color="{t['blue']}"/><stop offset=".25" stop-color="{t['purple']}"/><stop offset=".5" stop-color="{t['gold']}"/><stop offset=".75" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['blue']}"/>
+<stop offset="0" stop-color="{t['blue']}"/><stop offset=".3" stop-color="{t['sky']}"/><stop offset=".55" stop-color="{t['blue']}"/><stop offset=".8" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['blue']}"/>
 <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="{tgw} 0" dur="8s" repeatCount="indefinite"/>
 </linearGradient>
 <radialGradient id="rb"><stop offset="0" stop-color="{t['blue']}" stop-opacity="{t['blob']}"/><stop offset="1" stop-color="{t['blue']}" stop-opacity="0"/></radialGradient>
 <radialGradient id="rp"><stop offset="0" stop-color="{t['purple']}" stop-opacity="{t['blob']}"/><stop offset="1" stop-color="{t['purple']}" stop-opacity="0"/></radialGradient>
-<radialGradient id="ry"><stop offset="0" stop-color="{t['gold']}" stop-opacity="{t['blob'] * .8:.2f}"/><stop offset="1" stop-color="{t['gold']}" stop-opacity="0"/></radialGradient>
+<radialGradient id="ry"><stop offset="0" stop-color="{t['gold']}" stop-opacity="{t['blob'] * .6:.2f}"/><stop offset="1" stop-color="{t['gold']}" stop-opacity="0"/></radialGradient>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="{t['shadow']}" flood-opacity="{t['shadow_op']}"/></filter>
 <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <clipPath id="clip"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16"/></clipPath>
@@ -226,13 +229,11 @@ def iso_cube(cx, cy, r, color):
             f'<polygon points="{right}" fill="{shade(color, -.3)}"/>')
 
 
-def label(x, y, title, cmd, delay=0.0, size=17):
+def label(x, y, title, delay=0.0, size=17):
     """Kup ikonlu, akan gradyanli bolum basligi."""
-    tw = len(title) * size * .6
     return (f'<g class="f"{d(delay)}>'
             f'<g class="bob">{iso_cube(x + 8, y - 7, 8, T["blue"])}</g>'
-            f'<text x="{x + 24}" y="{y}" font-size="{size}" font-weight="800" fill="url(#tg)">{escape(title)}</text>'
-            f'<text class="m" x="{x + 24 + tw + 14:.0f}" y="{y}" font-size="11.5" fill="{T["dim"]}">{escape(cmd)}</text></g>')
+            f'<text x="{x + 24}" y="{y}" font-size="{size}" font-weight="800" fill="url(#tg)">{escape(title)}</text></g>')
 
 
 def pill(x, y, text, i, h=22, fs=11):
@@ -531,19 +532,14 @@ def build_hero(portrait):
     # yazilar
     out.append(f'<text class="f" x="{tx0}" y="170" font-size="22" font-weight="800" fill="url(#tg)"{d(1.6)}>{escape(CONFIG["tagline"])}</text>')
     out.append(f'<text class="f" x="{tx0}" y="196" font-size="14" fill="{T["dim"]}"{d(1.8)}>{escape(CONFIG["sub"])}</text>')
-    px = tx0
-    for i, ptxt in enumerate(CONFIG["hero_pills"]):
-        p, pw = pill(px, 214, ptxt, i, h=24, fs=11.5)
-        out.append(f'<g class="f"{d(2.0 + i * .1)}>{p}</g>')
-        px += pw + 8
-    out.append(f'<text class="f m" x="{tx0}" y="274" font-size="12.5" fill="{T["blue_t"]}"{d(2.5)}>'
+    out.append(f'<text class="f m" x="{tx0}" y="232" font-size="12.5" fill="{T["blue_t"]}"{d(2.1)}>'
                f'@{CONFIG["user"]}<tspan fill="{T["dim"]}">  ·  {escape(CONFIG["full_name"])}  </tspan>'
-               f'<tspan class="blink" fill="{T["gold_t"]}">▍</tspan></text>')
+               f'<tspan class="blink" fill="{T["blue_t"]}">▍</tspan></text>')
     # donen 4D kup
     out.append(f'<g class="f"{d(1.2)}>{tesseract(772, 258, 50)}</g>')
     # yuzen kupler
-    for i, (cx, cy, r) in enumerate(((826, 34, 9), (700, 296, 7), (318, 296, 6))):
-        out.append(f'<g class="f"{d(2 + i * .2)}><g class="bob" style="animation-delay:-{i * 1.1:.1f}s">{iso_cube(cx, cy, r, acc(i))}</g></g>')
+    for i, (cx, cy, r, col) in enumerate(((826, 34, 9, T["blue"]), (700, 296, 7, T["purple"]), (318, 296, 6, T["gold"]))):
+        out.append(f'<g class="f"{d(2 + i * .2)}><g class="bob" style="animation-delay:-{i * 1.1:.1f}s">{iso_cube(cx, cy, r, col)}</g></g>')
     out.append("</svg>")
     return "".join(out)
 
@@ -552,28 +548,20 @@ def build_hero(portrait):
 def build_about():
     lines = CONFIG["about"]
     h = 76 + len(lines) * 32
-    out = [svg_open(h), panel(W, h), label(28, 40, "hakkımda", "git log --graph --oneline")]
+    out = [svg_open(h), panel(W, h), label(28, 40, "hakkımda")]
     x0, y0 = 42, 76
     out.append(f'<rect class="gv" x="{x0 - 1.5}" y="{y0}" width="3" height="{(len(lines) - 1) * 32}" rx="1.5" fill="url(#bdv)"{d(.3)}/>')
     for i, text in enumerate(lines):
         y = y0 + i * 32
         t = 0.4 + i * 0.2
-        a = T["gold"] if i == 0 else acc(i + 1)
+        a = T["purple"] if i == 0 else T["blue"]
         if i == 0:
             out.append(f'<circle cx="{x0}" cy="{y}" r="7" fill="none" stroke="{a}" stroke-width="2">'
                        '<animate attributeName="r" values="7;15" dur="2s" repeatCount="indefinite"/>'
                        '<animate attributeName="stroke-opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></circle>')
         out.append(f'<circle class="c" cx="{x0}" cy="{y}" r="7" fill="{a if i == 0 else T["tile"]}" stroke="{a}" stroke-width="2.5"{d(t)}/>')
-        h7 = hashlib.sha1(text.encode()).hexdigest()[:7]
-        xt = x0 + 24
-        g = [f'<g class="f"{d(t + .05)}><text class="m" x="{xt}" y="{y + 4.5}" font-size="12" fill="{T["dim"]}">{h7}</text>']
-        xt += 70
-        if i == 0:
-            p, pw = pill(xt, y - 10, "HEAD → main", 2, h=20, fs=10.5)
-            g.append(p)
-            xt += pw + 10
-        g.append(f'<text x="{xt:.0f}" y="{y + 5}" font-size="14" fill="{T["text"]}">{escape(text)}</text></g>')
-        out.append("".join(g))
+        text = re.sub(r"^init:\s*", "", text)
+        out.append(f'<text class="f" x="{x0 + 24}" y="{y + 5}" font-size="14" fill="{T["text"]}"{d(t + .05)}>{escape(text)}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -602,42 +590,60 @@ def icon_data(key):
     return uri
 
 
+def block3d(x, y, size, depth, inner):
+    """Hacimli 3D blok: one bakan yuz + asagi-saga uzanan katmanli govde + parlama."""
+    out = []
+    for k in range(depth, 0, -1):  # arkadan one, giderek acilan katmanlar
+        col = shade(T["blue"], -T["side"] + (T["side"] - .08) * (depth - k) / depth)
+        out.append(f'<rect x="{x + k * .55:.1f}" y="{y + k:.1f}" width="{size}" height="{size}" rx="13" fill="{col}"/>')
+    out.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="13" fill="url(#face)" stroke="{T["blue"]}" stroke-opacity=".55" stroke-width="1.2"/>')
+    out.append(f'<rect x="{x + 5}" y="{y + 4}" width="{size - 10}" height="{size * .38:.1f}" rx="9" fill="#ffffff" opacity="{T["gloss"]}"/>')
+    out.append(inner)
+    return "".join(out)
+
+
 def build_stack():
     items = CONFIG["stack"]
     cols = 8
     rows = math.ceil(len(items) / cols)
-    cw, ch = 100, 90
-    h = 76 + rows * ch + 4
-    out = [svg_open(h), panel(W, h), label(28, 40, "teknolojiler", f"ls ~/teknolojiler | wc -l   {len(items)}")]
-    x0, y0 = 30, 68
+    cw, ch = 100, 106
+    S, depth = 54, 9
+    h = 72 + rows * ch + 4
+    out = [svg_open(h), panel(W, h), label(28, 40, "teknolojiler")]
+    x0, y0 = 30, 66
     for i, (key, name) in enumerate(items):
         r, c = divmod(i, cols)
         x, y = x0 + c * cw, y0 + r * ch
+        bx = x + (cw - S) / 2 - 3
         t = 0.3 + i * 0.05
-        a = acc(c + r)
-        tile = (f'<rect x="{x + 25}" y="{y + 6}" width="50" height="50" rx="12" fill="{shade(a, -.25)}" fill-opacity=".55"/>'
-                f'<rect x="{x + 25}" y="{y}" width="50" height="50" rx="12" fill="{T["tile"]}" stroke="{a}" stroke-width="1.4"/>'
-                f'<rect x="{x + 31}" y="{y + 3}" width="38" height="3" rx="1.5" fill="{a}" opacity=".5"/>')
+        delay = c * .35 + r * .2
         uri = icon_data(key)
         if uri:
-            tile += f'<image href="{uri}" x="{x + 33}" y="{y + 8}" width="34" height="34"/>'
+            inner = f'<image href="{uri}" x="{bx + 9}" y="{y + 9}" width="{S - 18}" height="{S - 18}"/>'
         else:
-            tile += f'<text x="{x + 50}" y="{y + 30}" text-anchor="middle" font-size="12" font-weight="700" fill="{acc_t(c + r)}">{escape(name[:3])}</text>'
-        # dalga gibi yukari asagi suzulme
-        out.append(f'<g class="c"{d(t)}><g class="bob" style="animation-delay:-{(c * .35 + r * .2):.2f}s">{tile}</g></g>')
-        out.append(f'<text class="f" x="{x + 50}" y="{y + 76}" text-anchor="middle" font-size="11.5" font-weight="600" fill="{T["dim"]}"{d(t + .15)}>{escape(name)}</text>')
+            inner = f'<text x="{bx + S / 2}" y="{y + S / 2 + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="{acc_t()}">{escape(name[:3])}</text>'
+        # zemindeki golge: blok yukselince kuculur
+        out.append(f'<g class="f"{d(t)}><ellipse class="sd" cx="{bx + S / 2 + 3}" cy="{y + S + depth + 7}" rx="{S * .45:.0f}" ry="4.5" '
+                   f'fill="{T["shadow"]}" opacity="{T["shadow_op"] * .9:.2f}" style="animation-delay:-{delay:.2f}s"/></g>')
+        out.append(f'<g class="c"{d(t)}><g class="bob" style="animation-delay:-{delay:.2f}s">{block3d(bx, y, S, depth, inner)}</g></g>')
+        out.append(f'<text class="f" x="{bx + S / 2 + 2:.0f}" y="{y + S + depth + 27}" text-anchor="middle" font-size="11.5" font-weight="600" fill="{T["dim"]}"{d(t + .15)}>{escape(name)}</text>')
     out.append("</svg>")
     return "".join(out)
 
 
 # ---------------------------------------------------------------- SVG: 3D katki sehri
+GUNLER = {1: "Pzt", 3: "Çar", 5: "Cum"}
+
+
 def build_skyline(days):
-    h = 400
     st = contrib_stats(days)
-    out = [svg_open(h), panel(W, h), label(28, 40, "katkılar", "git log --since='1 yıl' --3d")]
     weeks = max(x["week"] for x in days) + 1
-    ux, uy, vx, vy = 13.2 * 53 / max(weeks, 53), 3.4, -9.5, 6.8
-    ox, oy = 112, 134
+    # hafif egim: 3D hissi kalsin ama tarih eksenleri rahat okunsun
+    ux, uy, vx, vy = 13.0 * 53 / max(weeks, 53), 0.7, -4.0, 9.5
+    ox, oy = 100, 176
+    th = 9
+    h = round(oy + weeks * uy + 7.5 * vy + th + 34)
+    out = [svg_open(h), panel(W, h), label(28, 40, "katkılar")]
 
     def P(w, dd, z=0.0):
         return ox + w * ux + dd * vx, oy + w * uy + dd * vy - z
@@ -646,13 +652,28 @@ def build_skyline(days):
         return f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="{fill}"{extra}/>'
 
     # zemin plakasi
-    a0, a1, b0, b1, th = -.5, weeks + .5, -.5, 7.5, 9
-    plate = T["plate"]
+    a0, a1, b0, b1 = -.5, weeks + .5, -.5, 7.5
     out.append(f'<g class="f"{d(.1)}>')
-    out.append(poly([P(a0, b1), P(a1, b1), P(a1, b1, -th), P(a0, b1, -th)], shade(T["purple"], -.1), ' opacity=".55"'))
-    out.append(poly([P(a1, b0), P(a1, b1), P(a1, b1, -th), P(a1, b0, -th)], shade(T["blue"], -.2), ' opacity=".6"'))
-    out.append(poly([P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)], plate, ' stroke="url(#bd)" stroke-opacity=".5"'))
+    out.append(poly([P(a0, b1), P(a1, b1), P(a1, b1, -th), P(a0, b1, -th)], shade(T["blue"], -.1), ' opacity=".35"'))
+    out.append(poly([P(a1, b0), P(a1, b1), P(a1, b1, -th), P(a1, b0, -th)], shade(T["blue"], -.3), ' opacity=".5"'))
+    out.append(poly([P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)], T["plate"], ' stroke="url(#bd)" stroke-opacity=".45"'))
     out.append("</g>")
+    # gun ve ay etiketleri
+    lab = [f'<g class="f"{d(.5)}>']
+    for dd, name in GUNLER.items():
+        x, y = P(a0, dd + .5)
+        lab.append(f'<text x="{x - 8:.1f}" y="{y + 4:.1f}" text-anchor="end" font-size="10.5" fill="{T["dim"]}">{name}</text>')
+    last = -9
+    for x_ in sorted(days, key=lambda q: q["date"]):
+        yy, mm, dday = map(int, x_["date"].split("-"))
+        if dday != 1 or x_["week"] - last < 3:
+            continue
+        last = x_["week"]
+        x, y = P(x_["week"], b1)
+        txt = AYLAR[mm - 1] + (f" {yy}" if mm == 1 else "")
+        lab.append(f'<text x="{x:.1f}" y="{y + th + 15:.1f}" font-size="11" font-weight="{700 if mm == 1 else 500}" '
+                   f'fill="{T["text"] if mm == 1 else T["dim"]}">{txt}</text>')
+    lab.append("</g>")
     cmax = max([x["count"] for x in days] + [1])
     g = .12
     for x in sorted(days, key=lambda q: (q["week"] + q["dow"], q["week"])):
@@ -665,30 +686,31 @@ def build_skyline(days):
             out.append(f'<g class="f"{d(t)}>{poly([A, B, C, D], T["sky0"])}</g>')
             continue
         z = 6 + 44 * math.log1p(c) / math.log1p(cmax)
-        col = T["sky"][lv - 1]
+        col = T["bars"][lv - 1]
         up = lambda p: (p[0], p[1] - z)  # noqa: E731
-        top = poly([up(A), up(B), up(C), up(D)], shade(col, .25), ' class="pulse"' if lv == 4 else "")
+        top = poly([up(A), up(B), up(C), up(D)], shade(col, .3), ' class="pulse"' if lv == 4 else "")
         front = poly([up(D), up(C), C, D], col)
-        right = poly([up(B), up(C), C, B], shade(col, -.28))
+        right = poly([up(B), up(C), C, B], shade(col, -.3))
         out.append(f'<g class="r"{d(t)}>{front}{right}{top}</g>')
-    # istatistik kartlari
-    chips = [(f"{st['total']}", "toplam katkı · son 1 yıl", 0),
-             (f"{st['current']} gün", "güncel seri", 1),
-             (f"{st['longest']} gün", "en uzun seri", 2),
-             (f"{st['best']}", f"en yoğun gün · {st['best_day']}", 0)]
-    for i, (num, lab, ai) in enumerate(chips):
-        cx_, cy_ = 482 + (i % 2) * 182, 62 + (i // 2) * 56
-        out.append(f'<g class="c"{d(1.4 + i * .12)}>'
-                   f'<rect x="{cx_}" y="{cy_}" width="170" height="48" rx="12" fill="{T["tile"]}" fill-opacity=".72" stroke="{acc(ai)}" stroke-opacity=".5"/>'
-                   f'<rect x="{cx_ + 10}" y="{cy_ + 12}" width="4" height="24" rx="2" fill="{acc(ai)}"/>'
-                   f'<text x="{cx_ + 24}" y="{cy_ + 24}" font-size="18" font-weight="800" fill="{acc_t(ai)}">{escape(num)}</text>'
-                   f'<text x="{cx_ + 24}" y="{cy_ + 39}" font-size="10.5" fill="{T["dim"]}">{escape(lab)}</text></g>')
-    # lejant
-    ly = h - 30
-    out.append(f'<g class="f"{d(1.8)}><text x="36" y="{ly + 4}" font-size="11" fill="{T["dim"]}">az</text>')
-    for i, col in enumerate([T["sky0"]] + T["sky"]):
-        out.append(iso_cube(66 + i * 20, ly, 7, col))
-    out.append(f'<text x="{66 + 5 * 20}" y="{ly + 4}" font-size="11" fill="{T["dim"]}">çok</text></g>')
+    out.extend(lab)
+    # istatistik kartlari (tek sira)
+    chips = [(f"{st['total']}", "toplam katkı · son 1 yıl"),
+             (f"{st['current']} gün", "güncel seri"),
+             (f"{st['longest']} gün", "en uzun seri"),
+             (f"{st['best']}", f"en yoğun gün · {st['best_day']}")]
+    for i, (num, txt) in enumerate(chips):
+        cx_, cy_ = 34 + i * 200, 62
+        out.append(f'<g class="c"{d(1.2 + i * .12)}>'
+                   f'<rect x="{cx_}" y="{cy_}" width="192" height="50" rx="12" fill="{T["tile"]}" fill-opacity=".72" stroke="{T["blue"]}" stroke-opacity=".4"/>'
+                   f'<rect x="{cx_ + 11}" y="{cy_ + 13}" width="4" height="24" rx="2" fill="{T["purple"] if i == 0 else T["blue"]}"/>'
+                   f'<text x="{cx_ + 26}" y="{cy_ + 25}" font-size="18" font-weight="800" fill="{acc_t()}">{escape(num)}</text>'
+                   f'<text x="{cx_ + 26}" y="{cy_ + 41}" font-size="10.5" fill="{T["dim"]}">{escape(txt)}</text></g>')
+    # lejant (sag ust)
+    lx = W - 168
+    out.append(f'<g class="f"{d(1.8)}><text x="{lx}" y="40" font-size="11" fill="{T["dim"]}">az</text>')
+    for i, col in enumerate([T["sky0"]] + T["bars"]):
+        out.append(iso_cube(lx + 30 + i * 20, 36, 7, col))
+    out.append(f'<text x="{lx + 30 + 5 * 20 - 2}" y="40" font-size="11" fill="{T["dim"]}">çok</text></g>')
     out.append("</svg>")
     return "".join(out)
 
@@ -752,29 +774,11 @@ def build_card(p, idx, col, h):
     return "".join(out)
 
 
-# ---------------------------------------------------------------- SVG: bolum basligi ve alt bilgi
-def build_title(title, cmd):
+# ---------------------------------------------------------------- SVG: bolum basligi
+def build_title(title):
     h = 64
-    return "".join([svg_open(h), label(30, 34, title, cmd, size=20),
+    return "".join([svg_open(h), label(30, 34, title, size=20),
                     f'<rect class="g" x="30" y="50" width="260" height="3" rx="1.5" fill="url(#bd)"{d(.3)}/>', "</svg>"])
-
-
-def build_footer():
-    h = 150
-    half = W // 2
-    stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in
-                    ((0, T["blue"]), (.25, T["purple"]), (.5, T["gold"]), (.75, T["purple"]), (1, T["blue"])))
-    out = [svg_open(h), f'<defs><linearGradient id="wv" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{half}" y2="0" '
-           f'spreadMethod="repeat">{stops}</linearGradient></defs><g clip-path="url(#clip)">']
-    for cls, base, amp, ph, op in (("w1", 90, 10, 0, .22), ("w2", 104, 12, 1.6, .35), ("w3", 120, 8, 3.1, .6)):
-        pts = [f"{x},{base + amp * math.sin(2 * math.pi * x / half + ph):.1f}" for x in range(0, W + half + 1, 10)]
-        out.append(f'<path class="{cls}" d="M{" L".join(pts)} L{W + half},{h} L0,{h} Z" fill="url(#wv)" fill-opacity="{op}"/>')
-    out.append("</g>")
-    out.append(f'<text class="f" x="{W / 2}" y="42" text-anchor="middle" font-size="20" font-weight="800" fill="url(#tg)">okuduğun için teşekkürler</text>')
-    out.append(f'<text class="f m" x="{W / 2}" y="66" text-anchor="middle" font-size="12" fill="{T["dim"]}"{d(.3)}>'
-               f'$ echo "iyi kodlamalar"<tspan class="blink" fill="{T["gold_t"]}"> ▍</tspan></text>')
-    out.append("</svg>")
-    return "".join(out)
 
 
 # ---------------------------------------------------------------- main
@@ -792,8 +796,7 @@ def main():
             "about.svg": build_about(),
             "stack.svg": build_stack(),
             "skyline.svg": build_skyline(days),
-            "title-projects.svg": build_title("projeler", "gh repo list --pinned"),
-            "footer.svg": build_footer(),
+            "title-projects.svg": build_title("projeler"),
         }
         for i in range(0, len(projects), 2):  # yan yana kartlar ayni yukseklikte
             pair = projects[i:i + 2]
