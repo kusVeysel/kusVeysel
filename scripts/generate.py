@@ -3,21 +3,16 @@
 kusVeysel profil README'si icin kareli, parlayan mavi SVG'ler uretir.
 
 Calistirma:
-  python scripts/generate.py            # GitHub API'den gercek verilerle
-  python scripts/generate.py --demo     # ornek verilerle (token gerekmez)
+  python scripts/generate.py
 
-Gercek veri icin GITHUB_TOKEN ortam degiskeni gerekir (GitHub Actions bunu
-otomatik saglar). Portre icin assets/photo.png varsa o kullanilir, yoksa
-GitHub profil fotografin indirilir.
+Portre icin assets/photo.png (veya ben.jpeg) kullanilir, yoksa GitHub profil
+fotografin indirilir. Seri ve katki grafigi README'de canli servislerden gelir
+(streak-stats ve ghchart), bu script onlari uretmez.
 """
 import base64
-import datetime as dt
 import hashlib
 import io
-import json
 import math
-import os
-import sys
 import urllib.request
 from html import escape
 from pathlib import Path
@@ -30,7 +25,7 @@ CONFIG = {
     "user": "kusVeysel",
     "hero_word": "VEYSEL",
     "full_name": "Veysel Kuş",
-    "tagline": "Backend & Database Developer",
+    "tagline": "Backend & Veritabanı Geliştiricisi",
     "sub": "Bilgisayar Mühendisliği öğrencisi · C# / .NET · MSSQL · YOLO · Qiskit",
     # git log tarzinda "hakkimda" satirlari (en yeni en ustte)
     "about": [
@@ -42,32 +37,33 @@ CONFIG = {
         "init: Bilgisayar Mühendisliği öğrencisi, backend & veritabanı odaklı",
     ],
     "stack": [
-        ("cs", "C#"), ("dotnet", ".NET"), ("c", "C"), ("cpp", "C++"),
-        ("py", "Python"), ("dart", "Dart"), ("js", "JavaScript"), ("ts", "TypeScript"),
-        ("html", "HTML5"), ("css", "CSS3"), ("bootstrap", "Bootstrap"), ("react", "React"),
-        ("jquery", "jQuery"), ("mysql", "MySQL"), ("postman", "Postman"), ("git", "Git"),
+        ("@cs", "C#"), ("@dotnet", ".NET"), ("@c", "C"), ("@cpp", "C++"),
+        ("@py", "Python"), ("@dart", "Dart"), ("@js", "JavaScript"), ("@ts", "TypeScript"),
+        ("@html", "HTML5"), ("@css", "CSS3"), ("@bootstrap", "Bootstrap"), ("@react", "React"),
+        ("@jquery", "jQuery"), ("@mysql", "MySQL"), ("@postman", "Postman"), ("@git", "Git"),
         ("@mvc", "ASP.NET MVC"), ("@webapi", "Web API"), ("@jwt", "JWT"), ("@mssql", "MSSQL"),
         ("@toastr", "Toastr"), ("@yolo", "YOLO"), ("@qiskit", "Qiskit"),
     ],
+    # eski README'deki projeler, aciklamalar ve etiketler birebir
     "projects": [
         {"name": "ElektronikSatis", "title": "Voltix — Elektronik Satış",
-         "desc": "Katmanlı mimari ve SOLID ile e-ticaret: vitrin, JWT korumalı yönetim paneli, REST API.",
-         "tags": ["C#", "ASP.NET Core MVC", "Web API", "JWT", "MSSQL"]},
+         "desc": "Katmanlı mimari ve SOLID prensipleriyle geliştirilmiş e-ticaret uygulaması: mağaza vitrini, JWT ile korunan yönetim paneli ve REST API.",
+         "tags": ["C#", "ASP.NET Core MVC", "Web API", "JWT", "MSSQL", "Toastr"]},
         {"name": "SuStokTakip", "title": "Su Stok Takip",
-         "desc": "C# ASP.NET MVC ve MSSQL ile su tüketimi takip web uygulaması.",
+         "desc": "C# ASP.NET MVC ve MSSQL ile geliştirilmiş su tüketimi takip web uygulaması.",
          "tags": ["C#", "ASP.NET MVC", "MSSQL", "Toastr"]},
         {"name": "ManavSepeti", "title": "Manav Sepeti",
          "desc": "Temel ve ileri seviye JavaScript konularını içeren uygulamalı proje derlemesi.",
          "tags": ["JavaScript", "HTML5", "CSS3", "Toastr"]},
         {"name": "KuantumProgramlama", "title": "Kuantum Programlama",
-         "desc": "Qiskit ile kuantum kapıları; Deutsch-Jozsa, Simon, Grover, QFT, QPE, Shor.",
+         "desc": "Python ve Qiskit ile kuantum hesaplama: tek/çok kübitli kapılar ve Deutsch-Jozsa, Bernstein-Vazirani, Simon, Grover, QFT, QPE, Shor algoritmaları.",
          "tags": ["Python", "Qiskit"]},
         {"name": "CocGanimetBotu", "title": "CocGanimetBotu",
-         "desc": "Görüntü işleme ile otonom ganimet botu: ekran tanıma, OCR, durum makinesi. 400+ saldırı.",
-         "tags": ["Python", "OpenCV", "NumPy", "ADB"]},
+         "desc": "Clash of Clans için görüntü işlemeye dayalı otonom ganimet botu: ekran tanıma, OCR ile ganimet okuma, durum makinesiyle rakip arama → saldırı → köye dönüş döngüsü. 400+ canlı saldırı, saatte ~50M altın+iksir.",
+         "tags": ["Python", "OpenCV", "NumPy", "ADB", "Pydantic", "Pytest"]},
         {"name": "Otomasyon", "title": "Otomasyon — OtonomSistem",
-         "desc": "Local-first, zero-trust iş akışı motoru: webhook, şifreli kasa, LLM ajanları.",
-         "tags": ["TypeScript", "Node.js", "PostgreSQL", "Redis", "Docker"]},
+         "desc": "Local-first ve zero-trust ilkeli, sürükle-bırak iş akışı otomasyon motoru: zamanlayıcı, webhook, şifreli kasa, yalıtılmış kod ortamı, yapay zekâ ajanları (Ollama/LLM), PDF ve görsel anlama.",
+         "tags": ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "Redis", "Docker", "Ollama"]},
     ],
 }
 
@@ -165,7 +161,6 @@ FONT5 = {
 }
 TR_MAP = str.maketrans("ÇĞİÖŞÜ", "CGIOSU")
 
-
 # ---------------------------------------------------------------- veri
 def http_get(url, token=None, data=None):
     req = urllib.request.Request(url, data=data)
@@ -178,103 +173,18 @@ def http_get(url, token=None, data=None):
         return r.read()
 
 
-QUERY = """
-query($login:String!){
-  user(login:$login){
-    avatarUrl(size:256)
-    followers{totalCount}
-    contributionsCollection{
-      totalCommitContributions totalPullRequestContributions
-      totalIssueContributions
-      contributionCalendar{ totalContributions
-        weeks{ contributionDays{ date contributionCount } } }
-    }
-    repositories(first:100, ownerAffiliations:OWNER, privacy:PUBLIC, isFork:false){
-      totalCount
-      nodes{ stargazerCount
-        languages(first:10, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name } } } }
-    }
-  }
-}"""
-
-
-def fetch_real(user):
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if not token:
-        sys.exit("GITHUB_TOKEN yok. Ornek verilerle denemek icin --demo kullan.")
-    body = json.dumps({"query": QUERY, "variables": {"login": user}}).encode()
-    res = json.loads(http_get("https://api.github.com/graphql", token, body))
-    if "errors" in res:
-        sys.exit(f"GraphQL hatasi: {res['errors']}")
-    u = res["data"]["user"]
-    cc = u["contributionsCollection"]
-    days = [(dd["date"], dd["contributionCount"])
-            for w in cc["contributionCalendar"]["weeks"] for dd in w["contributionDays"]]
-    langs, stars = {}, 0
-    for r in u["repositories"]["nodes"]:
-        stars += r["stargazerCount"]
-        for e in r["languages"]["edges"]:
-            langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
-    return {
-        "avatar_url": u["avatarUrl"],
-        "commits": cc["totalCommitContributions"],
-        "prs": cc["totalPullRequestContributions"],
-        "issues": cc["totalIssueContributions"],
-        "repos": u["repositories"]["totalCount"],
-        "stars": stars,
-        "followers": u["followers"]["totalCount"],
-        "total": cc["contributionCalendar"]["totalContributions"],
-        "days": days,
-        "langs": langs,
-    }
-
-
-def fetch_demo():
-    import random
-    rnd = random.Random(7)
-    today = dt.date.today()
-    start = today - dt.timedelta(days=(today.weekday() + 1) % 7 + 52 * 7)
-    days = []
-    for i in range((today - start).days + 1):
-        day = start + dt.timedelta(days=i)
-        busy = 0.55 + 0.35 * math.sin(i / 23)
-        c = 0 if rnd.random() > busy else rnd.choice([1, 1, 2, 3, 4, 6, 9, 12])
-        days.append((day.isoformat(), c))
-    return {
-        "avatar_url": None, "commits": 412, "prs": 18, "issues": 9,
-        "repos": 21, "stars": 14, "followers": 23,
-        "total": sum(c for _, c in days), "days": days,
-        "langs": {"C#": 420000, "Python": 260000, "TypeScript": 180000, "JavaScript": 120000,
-                  "HTML": 60000, "CSS": 40000, "Dart": 25000},
-    }
-
-
-def streaks(days):
-    today = dt.date.today().isoformat()
-    vals = [c for dte, c in days if dte <= today]
-    longest = run = 0
-    for c in vals:
-        run = run + 1 if c > 0 else 0
-        longest = max(longest, run)
-    cur, i = 0, len(vals) - 1
-    if i >= 0 and vals[i] == 0:  # bugun henuz katki yoksa seri bozulmus sayilmaz
-        i -= 1
-    while i >= 0 and vals[i] > 0:
-        cur += 1
-        i -= 1
-    return cur, longest
-
 
 # ---------------------------------------------------------------- portre
 def load_portrait(avatar_url, n=46):
     """Fotografi n x n kareye indirip 0..4 seviyeli piksel matrisine cevirir (-1 = bos)."""
     from collections import deque
     from PIL import Image, ImageFilter, ImageOps
-    photo = ROOT / "assets" / "photo.png"
     img = None
-    if photo.exists():
-        img = Image.open(photo)
-    elif avatar_url:
+    for name in ("photo.png", "photo.jpg", "ben.png", "ben.jpeg", "ben.jpg"):
+        if (ROOT / "assets" / name).exists():
+            img = Image.open(ROOT / "assets" / name)
+            break
+    if img is None and avatar_url:
         try:
             img = Image.open(io.BytesIO(http_get(avatar_url)))
         except Exception as e:  # noqa
@@ -282,9 +192,14 @@ def load_portrait(avatar_url, n=46):
     if img is None:
         return None
     img = ImageOps.exif_transpose(img).convert("RGBA")
+    box = img.getchannel("A").getbbox()
+    if box and box != (0, 0, img.width, img.height):
+        img = img.crop(box)  # seffaf PNG: sadece kisiyi al
+    # kareye kirp: yatayda ortala, dikeyde ustten (bas kesilmesin)
     s = min(img.size)
-    img = img.crop(((img.width - s) // 2, (img.height - s) // 2,
-                    (img.width + s) // 2, (img.height + s) // 2))
+    left = (img.width - s) // 2
+    top = 0 if img.height > img.width else (img.height - s) // 2
+    img = img.crop((left, top, left + s, top + s))
     small = img.resize((n, n), Image.LANCZOS)
     al = small.getchannel("A").load()
     rgb = small.convert("RGB")
@@ -307,8 +222,15 @@ def load_portrait(avatar_url, n=46):
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 if 0 <= x + dx < n and 0 <= y + dy < n:
                     q.append((x + dx, y + dy))
-    return [[-1 if ((has_alpha and al[x, y] < 128) or bgmask[y][x])
-             else min(4, px[x, y] * 5 // 256) for x in range(n)] for y in range(n)]
+    keep = [[not ((has_alpha and al[x, y] < 128) or bgmask[y][x]) for x in range(n)] for y in range(n)]
+    # kisinin piksellerinde parlakligi sirasina gore 5 seviyeye esit dagit (yuz detaylari belirginlesir)
+    vals = sorted(px[x, y] for y in range(n) for x in range(n) if keep[y][x])
+    if not vals:
+        return None
+    cuts = [vals[min(len(vals) - 1, len(vals) * k // 5)] for k in range(1, 5)]
+    def lv(v):
+        return sum(v >= c for c in cuts)
+    return [[lv(px[x, y]) if keep[y][x] else -1 for x in range(n)] for y in range(n)]
 
 
 def demo_portrait(n=46):
@@ -375,7 +297,7 @@ def build_hero(portrait):
 def build_about():
     lines = CONFIG["about"]
     h = 70 + len(lines) * 30
-    out = [svg_open(h), panel(W, h), label(28, 36, "about", "git log --graph --oneline")]
+    out = [svg_open(h), panel(W, h), label(28, 36, "hakkımda", "git log --graph --oneline")]
     x0, y0 = 40, 70
     for i, text in enumerate(lines):
         y = y0 + i * 30
@@ -412,112 +334,19 @@ def build_stack():
     rows = math.ceil(len(items) / cols)
     cw, ch = 100, 80
     h = 66 + rows * ch + 6
-    out = [svg_open(h), panel(W, h), label(28, 36, "stack", f"ls ~/stack | wc -l   {len(items)}")]
+    out = [svg_open(h), panel(W, h), label(28, 36, "teknolojiler", f"ls ~/teknolojiler | wc -l   {len(items)}")]
     x0, y0 = 30, 58
     for i, (key, name) in enumerate(items):
         r, c = divmod(i, cols)
         x, y = x0 + c * cw, y0 + r * ch
         t = 0.3 + i * 0.05
-        out.append(f'<rect class="c" x="{x+28}" y="{y}" width="44" height="44" rx="9" fill="{LEVELS[0]}" stroke="{LEVELS[2]}" stroke-width="1"{d(t)}/>')
+        out.append(f'<rect class="c" x="{x+28}" y="{y}" width="44" height="44" rx="9" fill="#14263c" stroke="{LEVELS[2]}" stroke-width="1"{d(t)}/>')
         uri = icon_data(key)
         if uri:
             out.append(f'<image class="f" href="{uri}" x="{x+33}" y="{y+5}" width="34" height="34"{d(t+.1)}/>')
         else:
             out.append(f'<text class="f glow" x="{x+50}" y="{y+27}" text-anchor="middle" font-size="12" font-weight="700" fill="{HOT}"{d(t+.1)}>{escape(name[:3])}</text>')
         out.append(f'<text class="f" x="{x+50}" y="{y+62}" text-anchor="middle" font-size="10.5" fill="{DIM}"{d(t+.15)}>{escape(name)}</text>')
-    out.append("</svg>")
-    return "".join(out)
-
-
-# ---------------------------------------------------------------- SVG: stats
-def build_stats(data):
-    h = 280
-    out = [svg_open(h), panel(W, h), label(28, 36, "stats", "gh api user --jq '.stats'")]
-    bars = [("commits", data["commits"]), ("PRs", data["prs"]), ("issues", data["issues"]),
-            ("stars", data["stars"]), ("repos", data["repos"]), ("followers", data["followers"])]
-    vmax = max(v for _, v in bars) or 1
-    s, g, base, maxrows, x0 = 12, 3, 232, 10, 40
-    for bi, (name, v) in enumerate(bars):
-        rows = 0 if v <= 0 else max(1, round(math.log1p(v) / math.log1p(vmax) * maxrows))
-        x = x0 + bi * 66
-        for r in range(rows):
-            shade = LEVELS[min(4, 1 + r * 4 // maxrows)]
-            for c in range(3):
-                out.append(cell(x + c * (s + g), base - (r + 1) * (s + g), s, shade, 0.3 + bi * .1 + r * .06, 1.5))
-        out.append(f'<text class="f glow" x="{x+21}" y="{base-rows*(s+g)-10}" text-anchor="middle" font-size="13" font-weight="700" fill="{HOT}"{d(0.4+bi*.1+rows*.06)}>{v:,}</text>'.replace(",", "."))
-        out.append(f'<text class="f" x="{x+21}" y="{base+20}" text-anchor="middle" font-size="11" fill="{DIM}"{d(.3)}>{name}</text>')
-    # diller: 10x6 kare waffle
-    langs = sorted(data["langs"].items(), key=lambda kv: -kv[1])[:6]
-    tot = sum(v for _, v in langs) or 1
-    pal = [LEVELS[4], LEVELS[3], "#4f8cff", LEVELS[2], "#7aa7d9", LEVELS[1]]
-    counts = [round(v / tot * 60) for _, v in langs]
-    while counts and sum(counts) > 60:
-        counts[counts.index(max(counts))] -= 1
-    while counts and sum(counts) < 60:
-        counts[0] += 1
-    seq = [i for i, k in enumerate(counts) for _ in range(k)]
-    wx, wy, ws, wg = 470, 72, 15, 3
-    out.append(f'<text class="f" x="{wx}" y="{wy-14}" font-size="12" fill="{DIM}">languages</text>')
-    for k, li in enumerate(seq):
-        r, c = divmod(k, 10)
-        out.append(cell(wx + c * (ws + wg), wy + r * (ws + wg), ws, pal[li], 0.5 + k * 0.018, 2))
-    lx = wx + 10 * (ws + wg) + 18
-    for i, (name, v) in enumerate(langs):
-        y = wy + 8 + i * 19
-        out.append(f'<g class="f"{d(.8+i*.08)}><rect x="{lx}" y="{y-8}" width="9" height="9" rx="2" fill="{pal[i]}"/>'
-                   f'<text x="{lx+16}" y="{y}" font-size="11.5" fill="{TEXT}">{escape(name)}</text>'
-                   f'<text x="{lx+125}" y="{y}" font-size="11.5" fill="{DIM}" text-anchor="end">{v/tot*100:.0f}%</text></g>')
-    out.append("</svg>")
-    return "".join(out)
-
-
-# ---------------------------------------------------------------- SVG: streak
-AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
-
-
-def build_streak(data):
-    days = data["days"]
-    weeks = []
-    for dte, c in days:
-        dd = dt.date.fromisoformat(dte)
-        wd = (dd.weekday() + 1) % 7  # pazar=0 (GitHub gibi)
-        if wd == 0 or not weeks:
-            weeks.append([None] * 7)
-        weeks[-1][wd] = (dd, c)
-    weeks = weeks[-53:]
-    vmax = max((c for _, c in days), default=1) or 1
-    s, g = 10.5, 2.6
-    x0, y0 = 62, 78
-    h = int(y0 + 7 * (s + g) + 40)
-    cur, longest = streaks(days)
-    out = [svg_open(h), panel(W, h), label(28, 36, "streak", "git log --since='1 year'")]
-    lastm = None
-    for wi, wk in enumerate(weeks):
-        first = next((v for v in wk if v), None)
-        if first and first[0].month != lastm and first[0].day <= 7:
-            lastm = first[0].month
-            out.append(f'<text class="f" x="{x0+wi*(s+g):.1f}" y="{y0-8}" font-size="10" fill="{DIM}">{AYLAR[lastm-1]}</text>')
-        for wd, v in enumerate(wk):
-            if not v:
-                continue
-            col = level(v[1], vmax)
-            x, y = x0 + wi * (s + g), y0 + wd * (s + g)
-            if col is None:
-                out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{s}" height="{s}" rx="2" fill="{EMPTY}"/>')
-            else:
-                out.append(cell(x, y, s, col, 0.2 + wi * 0.035 + wd * 0.01, 2))
-    for wd, nm in ((1, "Pzt"), (3, "Çar"), (5, "Cum")):
-        out.append(f'<text x="{x0-8}" y="{y0+wd*(s+g)+s-1:.1f}" text-anchor="end" font-size="9.5" fill="{DIM}">{nm}</text>')
-    out.append(f'<text class="f" x="{W-30}" y="36" text-anchor="end" font-size="12" fill="{DIM}"{d(2.2)}>'
-               f'<tspan fill="{HOT}" font-weight="700">{data["total"]}</tspan> katkı  ·  '
-               f'<tspan fill="{HOT}" font-weight="700">{cur}</tspan> gün seri  ·  '
-               f'en uzun <tspan fill="{HOT}" font-weight="700">{longest}</tspan> gün</text>')
-    ly = h - 16
-    out.append(f'<text x="{W-200}" y="{ly}" font-size="10" fill="{DIM}">az</text>')
-    for i, c in enumerate([EMPTY] + LEVELS):
-        out.append(f'<rect x="{W-180+i*14}" y="{ly-9}" width="10" height="10" rx="2" fill="{c}"/>')
-    out.append(f'<text x="{W-88}" y="{ly}" font-size="10" fill="{DIM}">çok</text>')
-    out.append(f'<text x="{x0}" y="{ly}" font-size="10" fill="{DIM}">güncellendi: {dt.date.today().strftime("%d.%m.%Y")}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -536,61 +365,76 @@ def wrap(text, n):
     return lines
 
 
-def build_card(p, idx):
-    cw, h = 420, 150
+def card_height(p):
+    return 80 + 17 * len(wrap(p["desc"], 54)) + 20 * len(tag_rows(p["tags"]))
+
+
+def tag_rows(tags, cw=420):
+    rows, x, row = [], 18, []
+    for tag in tags:
+        w = len(tag) * 6.6 + 22
+        if row and x + w > cw - 14:
+            rows.append(row)
+            row, x = [], 18
+        row.append((x, tag))
+        x += w
+    if row:
+        rows.append(row)
+    return rows
+
+
+def build_card(p, idx, h):
+    cw = 420
     out = [svg_open(h, cw), panel(cw, h)]
     t = 0.2 + idx * 0.15
     out.append(f'<rect class="c glow" x="18" y="20" width="11" height="11" rx="2" fill="{ACCENT}"{d(t)}/>')
     out.append(f'<text class="f" x="38" y="30" font-size="14" font-weight="700" fill="{HOT}"{d(t)}>{escape(p["title"])}</text>')
-    out.append(f'<text class="f" x="{cw-18}" y="30" text-anchor="end" font-size="10" fill="{DIM}"{d(t)}>public</text>')
-    for i, ln in enumerate(wrap(p["desc"], 54)[:3]):
-        out.append(f'<text class="f" x="18" y="{56+i*17}" font-size="11.5" fill="{TEXT}"{d(t+.1+i*.05)}>{escape(ln)}</text>')
-    x = 18
-    for j, tag in enumerate(p["tags"]):
-        w = len(tag) * 6.6 + 22
-        if x + w > cw - 14:
-            break
-        out.append(f'<g class="f"{d(t+.3+j*.05)}><rect x="{x}" y="{h-34}" width="8" height="8" rx="1.5" fill="{LEVELS[3 - j % 3]}"/>'
-                   f'<text x="{x+13}" y="{h-26}" font-size="10.5" fill="{DIM}">{escape(tag)}</text></g>')
-        x += w
+    out.append(f'<text class="f" x="{cw-18}" y="30" text-anchor="end" font-size="10" fill="{DIM}"{d(t)}>herkese açık</text>')
+    lines = wrap(p["desc"], 54)
+    for i, ln in enumerate(lines):
+        out.append(f'<text class="f" x="18" y="{58+i*17}" font-size="11.5" fill="{TEXT}"{d(t+.1+i*.05)}>{escape(ln)}</text>')
+    ty = 58 + len(lines) * 17 + 18
+    j = 0
+    for r, row in enumerate(tag_rows(p["tags"])):
+        for x, tag in row:
+            y = ty + r * 20
+            out.append(f'<g class="f"{d(t+.3+j*.05)}><rect x="{x}" y="{y-8}" width="8" height="8" rx="1.5" fill="{LEVELS[3 - j % 3]}"/>'
+                       f'<text x="{x+13}" y="{y}" font-size="10.5" fill="{DIM}">{escape(tag)}</text></g>')
+            j += 1
     out.append("</svg>")
     return "".join(out)
 
 
-# ---------------------------------------------------------------- SVG: footer
-def build_footer(data):
-    h = 116
-    out = [svg_open(h), panel(W, h)]
-    out.append(f'<text class="f" x="30" y="38" font-size="13" fill="{TEXT}"><tspan fill="{ACCENT}" font-weight="700">$</tspan> git push origin main</text>')
-    out.append(f'<text class="f" x="30" y="60" font-size="11.5" fill="{DIM}"{d(.3)}>Writing objects: 100% ({data["total"]}/{data["total"]}), done.</text>')
-    out.append('<g class="glow">')
-    for i in range(60):
-        out.append(cell(30 + i * 13.3, 74, 10, LEVELS[2 + (i % 3 == 0) + (i % 7 == 0)], 0.4 + i * 0.03, 1.5))
-    out.append("</g>")
-    out.append(f'<text class="f" x="30" y="104" font-size="11" fill="{DIM}"{d(2.4)}>github.com/{CONFIG["user"]}</text>')
-    out.append("</svg>")
+# ---------------------------------------------------------------- SVG: bolum basliklari
+def build_title(title, cmd):
+    h = 52
+    out = [svg_open(h), label(28, 32, title, cmd), "</svg>"]
     return "".join(out)
 
 
 # ---------------------------------------------------------------- main
 def main():
-    demo = "--demo" in sys.argv
-    data = fetch_demo() if demo else fetch_real(CONFIG["user"])
-    portrait = load_portrait(data["avatar_url"]) or demo_portrait()
+    portrait = load_portrait(f"https://github.com/{CONFIG['user']}.png?size=256") or demo_portrait()
     OUT.mkdir(parents=True, exist_ok=True)
     files = {
         "hero.svg": build_hero(portrait),
         "about.svg": build_about(),
         "stack.svg": build_stack(),
-        "stats.svg": build_stats(data),
-        "streak.svg": build_streak(data),
-        "footer.svg": build_footer(data),
+        "title-streak.svg": build_title("katkılar", "git log --since='1 yıl'"),
+        "title-projects.svg": build_title("projeler", "gh repo list --pinned"),
     }
-    for i, p in enumerate(CONFIG["projects"]):
-        files[f"project-{i+1}.svg"] = build_card(p, i % 2)
+    projects = CONFIG["projects"]
+    for i in range(0, len(projects), 2):  # yan yana kartlar ayni yukseklikte
+        pair = projects[i:i + 2]
+        h = max(card_height(p) for p in pair)
+        for k, p in enumerate(pair):
+            files[f"project-{i+k+1}.svg"] = build_card(p, k, h)
+    for name in list(OUT.glob("*.svg")):
+        if name.name not in files:
+            name.unlink()  # eski/kullanilmayan SVG'leri temizle
     for name, svg in files.items():
         (OUT / name).write_text(svg, encoding="utf-8")
-        print(f"{name:16} {len(svg)/1024:6.1f} KB")
+        print(f"{name:20} {len(svg)/1024:6.1f} KB")
 
 
 if __name__ == "__main__":
