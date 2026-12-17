@@ -88,6 +88,7 @@ THEMES = {
         "blue_t": "#1f4fd1", "purple_t": "#1f5fd1", "gold_t": "#2a62c9",
         "tile": "#ffffff", "empty": "#dfe6f5", "ext": "#1c3aa8",
         "face1": "#ffffff", "face2": "#e9f0ff", "side": .45, "gloss": .55, "card_side": (-.15, .5),
+        "rim": .95, "wm": .07, "sweep": .6, "tipbg": "#0e1b40", "tiptx": "#ffffff",
         "blob": .26, "edge": .5, "shadow": "#1d3b9a", "shadow_op": .22,
         # portre: golge -> isik
         "levels": ["#14246b", "#1f45c4", "#2f6bff", "#6f9bff", "#b9cdff"],
@@ -102,6 +103,7 @@ THEMES = {
         "blue_t": "#8fb2ff", "purple_t": "#9fd2ff", "gold_t": "#b5dcff",
         "tile": "#1a2552", "empty": "#25305e", "ext": "#1a2c86",
         "face1": "#26346e", "face2": "#18224d", "side": .6, "gloss": .07, "card_side": (-.6, -.3),
+        "rim": .35, "wm": .09, "sweep": .14, "tipbg": "#eaf2ff", "tiptx": "#0e1b40",
         "blob": .36, "edge": .55, "shadow": "#000020", "shadow_op": .45,
         "levels": ["#1c2c78", "#2f5fe0", "#4f86ff", "#8fb0ff", "#d6e2ff"],
         "sky0": "#22305f", "bars": ["#2d55c8", "#4a80ff", "#7fa9ff", "#c2d8ff"],
@@ -167,9 +169,19 @@ text{font-family:%(sans)s;}
 @keyframes d2{to{transform:translate(-80px,25px) scale(.88)}}
 @keyframes d3{to{transform:translate(50px,-40px) scale(1.22)}}
 @keyframes sd{0%%,100%%{transform:scale(1)}50%%{transform:scale(.78);opacity:.45}}
+.hov{animation:hov 9s ease-in-out infinite;}
+.hsd{transform-box:fill-box;transform-origin:center;animation:hsd 9s ease-in-out infinite;}
+.sweep{animation:sweep 9s ease-in-out infinite;}
+.glowb{opacity:0;animation:glowb 9s ease-in-out infinite;}
+.tour{opacity:0;}
+@keyframes hov{0%%,34%%,100%%{transform:translateY(0)}7%%,26%%{transform:translateY(-8px)}}
+@keyframes hsd{0%%,34%%,100%%{transform:scale(1)}7%%,26%%{transform:scale(.84);opacity:.45}}
+@keyframes sweep{0%%,5%%{transform:translateX(0)}28%%,100%%{transform:translateX(720px)}}
+@keyframes glowb{0%%,34%%,100%%{opacity:0}9%%,24%%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){
 .c,.f,.dr,.r,.g,.gv{animation:none;opacity:1;transform:none}
-.bob,.pulse,.blink,.b1,.b2,.b3,.sd{animation:none}}
+.bob,.pulse,.blink,.b1,.b2,.b3,.sd,.hov,.hsd,.sweep,.glowb,.tour{animation:none}
+.tour0{opacity:1}}
 """
 
 
@@ -183,6 +195,8 @@ def svg_open(h, w=W, clip=None):
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t['bg1']}"/><stop offset=".55" stop-color="{t['bg2']}"/><stop offset="1" stop-color="{t['bg3']}"/></linearGradient>
 <linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t['blue']}"/><stop offset=".6" stop-color="{t['blue']}"/><stop offset=".85" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['gold']}"/></linearGradient>
 <linearGradient id="bdv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t['purple']}"/><stop offset=".4" stop-color="{t['blue']}"/><stop offset="1" stop-color="{t['blue']}"/></linearGradient>
+<linearGradient id="bdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t['sky']}"/><stop offset="1" stop-color="{t['blue']}"/></linearGradient>
+<linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity="{t['sweep']}"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
 <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t['face1']}"/><stop offset="1" stop-color="{t['face2']}"/></linearGradient>
 <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{tgw}" y2="0" spreadMethod="repeat">
 <stop offset="0" stop-color="{t['blue']}"/><stop offset=".3" stop-color="{t['sky']}"/><stop offset=".55" stop-color="{t['blue']}"/><stop offset=".8" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['blue']}"/>
@@ -375,6 +389,8 @@ def fetch_contrib(user):
     return contrib_demo()
 
 
+AY_TAM = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+GUN_TAM = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 
 
@@ -658,12 +674,12 @@ def build_stack():
 GUNLER = {1: "Pzt", 3: "Çar", 5: "Cum"}
 
 
-def build_skyline(days, interactive=False):
+def build_skyline(days):
     st = contrib_stats(days)
     weeks = max(x["week"] for x in days) + 1
     # hafif egim: 3D hissi kalsin ama tarih eksenleri rahat okunsun
     ux, uy, vx, vy = 13.0 * 53 / max(weeks, 53), 0.7, -3.0, 12.0
-    ox, oy = 96, 158
+    ox, oy = 96, 216
     th = 9
     h = round(oy + weeks * uy + 7.5 * vy + th + 34)
     out = [svg_open(h), panel(W, h), label(28, 40, "katkılar", "chart")]
@@ -705,9 +721,8 @@ def build_skyline(days, interactive=False):
             lv = 1
         A, B, C, D = P(w + g, dd + g), P(w + 1 - g, dd + g), P(w + 1 - g, dd + 1 - g), P(w + g, dd + 1 - g)
         t = 0.4 + w * 0.025 + dd * 0.04
-        data = f' data-d="{x["date"]}" data-c="{c}"' if interactive else ""
         if lv == 0:
-            out.append(f'<g class="f"{data}{d(t)}>{poly([A, B, C, D], T["sky0"], f' stroke="{T["stroke"]}" stroke-opacity=".08" stroke-width=".6"')}</g>')
+            out.append(f'<g class="f"{d(t)}>{poly([A, B, C, D], T["sky0"], f' stroke="{T["stroke"]}" stroke-opacity=".08" stroke-width=".6"')}</g>')
             continue
         z = 5 + 25 * math.log1p(c) / math.log1p(cmax)
         col = T["bars"][lv - 1]
@@ -716,8 +731,38 @@ def build_skyline(days, interactive=False):
         top = poly([up(A), up(B), up(C), up(D)], shade(col, .22), edge)
         front = poly([up(D), up(C), C, D], col, edge)
         right = poly([up(B), up(C), C, B], shade(col, -.32), edge)
-        out.append(f'<g class="r"{data}{d(t)}>{front}{right}{top}</g>')
+        out.append(f'<g class="r"{d(t)}>{front}{right}{top}</g>')
     out.extend(lab)
+    # en yogun gunleri sirayla gosteren balonlar (README'de gercek hover olmadigi icin)
+    picks = sorted(sorted((x for x in days if x["count"] > 0), key=lambda q: -q["count"])[:5], key=lambda q: q["date"])
+    n, slot = len(picks), 3.0
+    if n:
+        sp = 100 / n
+        out.append(f"<style>.tour{{animation:tour {n * slot:.0f}s linear infinite}}"
+                   f"@keyframes tour{{0%{{opacity:0;transform:translateY(8px)}}{sp * .1:.2f}%{{opacity:1;transform:none}}"
+                   f"{sp * .85:.2f}%{{opacity:1;transform:none}}{sp * .95:.2f}%{{opacity:0}}100%{{opacity:0}}}}</style>")
+    for i, x in enumerate(picks):
+        w, dd, c = x["week"], x["dow"], x["count"]
+        z = 5 + 25 * math.log1p(c) / math.log1p(cmax)
+        A, B, C, D = P(w + g, dd + g, z), P(w + 1 - g, dd + g, z), P(w + 1 - g, dd + 1 - g, z), P(w + g, dd + 1 - g, z)
+        A0, B0, C0, D0 = P(w + g, dd + g), P(w + 1 - g, dd + g), P(w + 1 - g, dd + 1 - g), P(w + g, dd + 1 - g)
+        cx_ = (A[0] + C[0]) / 2
+        ty_ = min(A[1], B[1])
+        yy, mm, dday = map(int, x["date"].split("-"))
+        when = f"{dday} {AY_TAM[mm - 1]} {yy} {GUN_TAM[dt.date(yy, mm, dday).weekday()]}"
+        bw, bh = max(150, len(when) * 6.4 + 24), 44
+        bx = min(max(cx_ - bw / 2, 20), W - 20 - bw)
+        by = ty_ - bh - 16
+        hl = f' fill="#ffffff" fill-opacity=".35" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"'
+        out.append(f'<g class="tour{" tour0" if i == 0 else ""}" style="animation-delay:{2.4 + i * slot:.1f}s">'
+                   + poly([A, B, C, D], "#ffffff", hl[16:] if False else hl.replace(' fill="#ffffff"', ""))
+                   + poly([D, C, C0, D0], "none", ' stroke="#ffffff" stroke-width="1.4" stroke-opacity=".8"')
+                   + poly([B, C, C0, B0], "none", ' stroke="#ffffff" stroke-width="1.4" stroke-opacity=".8"')
+                   + f'<g filter="url(#sh)"><rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.0f}" height="{bh}" rx="11" fill="{T["tipbg"]}"/>'
+                   + f'<polygon points="{cx_ - 7:.1f},{by + bh - .5:.1f} {cx_ + 7:.1f},{by + bh - .5:.1f} {cx_:.1f},{by + bh + 8:.1f}" fill="{T["tipbg"]}"/></g>'
+                   + f'<text x="{bx + 12:.1f}" y="{by + 19:.1f}" font-size="15" font-weight="800" fill="{T["tiptx"]}">{c}'
+                   + f'<tspan font-size="12" font-weight="500"> katkı</tspan></text>'
+                   + f'<text x="{bx + 12:.1f}" y="{by + 35:.1f}" font-size="11.5" fill="{T["tiptx"]}" fill-opacity=".8">{when}</text></g>')
     # istatistik kartlari (tek sira)
     chips = [(f"{st['total']}", "toplam katkı · son 1 yıl"),
              (f"{st['current']} gün", "güncel seri"),
@@ -773,40 +818,59 @@ def tag_rows(tags, cw=420):
 
 
 def card_height(p):
-    return 92 + 18 * len(wrap(p["desc"], DESC_WRAP)) + 28 * len(tag_rows(p["tags"]))
+    return 108 + 18 * len(wrap(p["desc"], DESC_WRAP)) + 28 * len(tag_rows(p["tags"]))
 
 
-CARD_DEPTH = 9
+CARD_DEPTH = 10  # kartin kalinligi
+LIFT = 10        # yukselme payi
 
 
 def build_card(p, idx, col, h):
-    cw = 420
-    pw = cw - 6  # govde saga-asagi tasar
+    """Kalin govdeli 3D kart; sirayla yukselir, kenari parlar ve uzerinden isik gecer."""
+    pw = 412
     lo, hi = T["card_side"]
-    out = [svg_open(h + CARD_DEPTH + 2, cw, clip=(pw, h)), '<g filter="url(#sh)">']
-    for k in range(CARD_DEPTH, 0, -1):
+    ic = p.get("icon", "folder")
+    out = [svg_open(LIFT + h + CARD_DEPTH + 18, 420, clip=(pw, h)), f'<g transform="translate(0 {LIFT})">']
+    st = f' style="animation-delay:{1.4 + idx * 1.5:.1f}s"'
+    out.append(f'<ellipse class="hsd" cx="{pw / 2 + 4:.0f}" cy="{h + CARD_DEPTH + 5}" rx="{pw * .45:.0f}" ry="7" '
+               f'fill="{T["shadow"]}" opacity="{T["shadow_op"] * .9:.2f}"{st}/>')
+    out.append(f'<g class="hov"{st}>')
+    for k in range(CARD_DEPTH, 0, -1):  # govde katmanlari
         col_ = shade(T["blue"], lo + (hi - lo) * (CARD_DEPTH - k) / CARD_DEPTH)
         out.append(f'<rect x="{1 + k * .6:.1f}" y="{1 + k}" width="{pw - 2}" height="{h - 2}" rx="16" fill="{col_}"/>')
-    out.append("</g>")
     out.append(panel(pw, h))
-    cw = pw
-    a = acc(idx)
+    out.append(f'<rect x="26" y="1.3" width="{pw - 52}" height="1.4" rx=".7" fill="#ffffff" opacity="{T["rim"]}"/>')
+    # buyuk, egik filigran ikon
+    out.append(f'<g clip-path="url(#clip)"><g transform="rotate(-14 {pw - 64} {h - 46})" opacity="{T["wm"]}">'
+               f'{icon(ic, pw - 64, h - 46, 118, halo=False)}</g></g>')
+    # isik suzulmesi ve parlayan kenar
+    out.append(f'<g clip-path="url(#clip)"><polygon class="sweep" points="-150,0 -80,0 -150,{h} -220,{h}" fill="url(#sw)"{st}/></g>')
+    out.append(f'<rect class="glowb" x="1.5" y="1.5" width="{pw - 3}" height="{h - 3}" rx="16" fill="none" stroke="{T["sky"]}" stroke-width="2.4"{st}/>')
     t = 0.2 + col * 0.15
-    out.append(f'<g clip-path="url(#clip)"><rect class="g" x="0" y="0" width="{cw}" height="4" fill="url(#bd)"{d(t)}/></g>')
-    out.append(f'<g class="c"{d(t)}><g class="bob" style="animation-delay:-{idx * .6:.1f}s">{icon(p.get("icon", "folder"), 31, 34, 20, halo=True)}</g></g>')
-    out.append(f'<text class="f" x="54" y="40" font-size="16" font-weight="800" fill="{T["text"]}"{d(t)}>{escape(p["title"])}</text>')
-    out.append(f'<text class="f m" x="{cw - 20}" y="40" text-anchor="end" font-size="11" fill="{acc_t(idx)}"{d(t)}>repo ↗</text>')
+    # 3D rozet
+    bx, by, br = 40, 42, 19
+    badge = [f'<circle cx="{bx}" cy="{by + k}" r="{br}" fill="{shade(T["blue"], -.5 + .07 * (5 - k))}"/>' for k in range(5, 0, -1)]
+    badge.append(f'<circle cx="{bx}" cy="{by}" r="{br}" fill="url(#bdg)"/>')
+    badge.append(f'<ellipse cx="{bx}" cy="{by - 9}" rx="{br * .62:.1f}" ry="{br * .3:.1f}" fill="#ffffff" opacity=".28"/>')
+    badge.append(icon(ic, bx, by, 19, color="#ffffff", halo=False))
+    out.append(f'<g class="c"{d(t)}>{"".join(badge)}</g>')
+    out.append(f'<text class="f" x="70" y="48" font-size="16" font-weight="800" fill="{T["text"]}"{d(t)}>{escape(p["title"])}</text>')
+    # 3D "repo" dugmesi
+    rw, rx_, ry_ = 66, pw - 20 - 66, 30
+    out.append(f'<g class="f"{d(t + .1)}><rect x="{rx_}" y="{ry_ + 3}" width="{rw}" height="24" rx="12" fill="{shade(T["blue"], -.4)}"/>'
+               f'<rect x="{rx_}" y="{ry_}" width="{rw}" height="24" rx="12" fill="url(#bdg)"/>'
+               f'<text class="m" x="{rx_ + rw / 2}" y="{ry_ + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">repo ↗</text></g>')
     lines = wrap(p["desc"], DESC_WRAP)
     for i, ln in enumerate(lines):
-        out.append(f'<text class="f" x="20" y="{70 + i * 18}" font-size="12.5" fill="{T["text"]}" fill-opacity=".85"{d(t + .1 + i * .05)}>{escape(ln)}</text>')
-    ty = 70 + len(lines) * 18 + 10
+        out.append(f'<text class="f" x="22" y="{88 + i * 18}" font-size="12.5" fill="{T["text"]}" fill-opacity=".85"{d(t + .1 + i * .05)}>{escape(ln)}</text>')
+    ty = 88 + len(lines) * 18 + 10
     j = 0
     for r, row in enumerate(tag_rows(p["tags"])):
         for x, tag in row:
-            pp, _ = pill(x, ty + r * 28, tag, j, h=22, fs=TAG_FS)
+            pp, _ = pill(x + 2, ty + r * 28, tag, j, h=22, fs=TAG_FS)
             out.append(f'<g class="f"{d(t + .3 + j * .05)}>{pp}</g>')
             j += 1
-    out.append("</svg>")
+    out.append("</g></g></svg>")
     return "".join(out)
 
 
@@ -815,40 +879,6 @@ def build_title(title):
     h = 64
     return "".join([svg_open(h), label(30, 34, title, "folder", size=20),
                     f'<rect class="g" x="30" y="50" width="260" height="3" rx="1.5" fill="url(#bd)"{d(.3)}/>', "</svg>"])
-
-
-# ---------------------------------------------------------------- GitHub Pages: etkilesimli sayfa
-DOCS = ROOT / "docs"
-
-
-def build_page(days):
-    """docs/index.html: hover'da tarih + katki gosteren 3D grafik ve egilen 3D proje kartlari."""
-    global T
-    svgs = {}
-    for name, theme in THEMES.items():
-        T = theme
-        svg = build_skyline(days, interactive=True)
-        pre = name[0].upper() + "-"  # iki satir ici SVG ayni sayfada: id'ler cakismasin
-        svg = svg.replace('id="', f'id="{pre}').replace("url(#", f"url(#{pre}")
-        svgs[name] = svg.replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Son bir yılın katkıları" ', 1)
-    cards = []
-    for p in CONFIG["projects"]:
-        tags = "".join(f"<span>{escape(t)}</span>" for t in p["tags"])
-        ic = ICONS[p.get("icon", "folder")]
-        cards.append(
-            f'    <a class="card" href="https://github.com/{CONFIG["user"]}/{p["name"]}" target="_blank" rel="noopener">'
-            f'<div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-            f'stroke-linecap="round" stroke-linejoin="round">{ic}</svg></span><h3>{escape(p["title"])}</h3><span class="go">repo ↗</span></div>'
-            f'<p>{escape(p["desc"])}</p><div class="tags">{tags}</div><span class="shine"></span></a>')
-    html = (ROOT / "scripts" / "page.html").read_text(encoding="utf-8")
-    for k, v in {"__SVG_LIGHT__": svgs["light"], "__SVG_DARK__": svgs["dark"], "__PROJECTS__": "\n".join(cards),
-                 "__NAME__": escape(CONFIG["full_name"]), "__TAGLINE__": escape(CONFIG["tagline"]),
-                 "__SUB__": escape(CONFIG["sub"]), "__USER__": CONFIG["user"]}.items():
-        html = html.replace(k, v)
-    DOCS.mkdir(exist_ok=True)
-    (DOCS / "index.html").write_text(html, encoding="utf-8")
-    (DOCS / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"docs/index.html          {len(html) / 1024:6.1f} KB")
 
 
 # ---------------------------------------------------------------- main
@@ -881,7 +911,6 @@ def main():
             print(f"{name}/{fname:20} {len(svg) / 1024:6.1f} KB")
     for f in OUT.glob("*.svg"):
         f.unlink()  # eski tek temali surum
-    build_page(days)
 
 
 if __name__ == "__main__":

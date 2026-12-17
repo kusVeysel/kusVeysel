@@ -24,12 +24,10 @@
 </p>
 
 <p align="center">
-  <a href="https://kusveysel.github.io/kusVeysel/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/px/dark/skyline.svg" />
-      <img src="assets/px/light/skyline.svg" width="100%" alt="Son bir yılın katkıları — 3D katkı şehri" title="Tıkla: etkileşimli sürümde her günün tarihi ve katkı sayısı" />
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/px/dark/skyline.svg" />
+    <img src="assets/px/light/skyline.svg" width="100%" alt="Son bir yılın katkıları — 3D katkı şehri" />
+  </picture>
 </p>
 
 <picture>
