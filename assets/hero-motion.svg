@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
+  <title id="title">Veysel Kuş — Backend ve veritabanı geliştiricisi</title>
+  <desc id="desc">Hareketli düğüm ağı ve terminal görünümüyle backend ve veritabanı geliştiren Veysel Kuş'un profili.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset=".55" stop-color="#0d1728"/>
+      <stop offset="1" stop-color="#101c30"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2fb4ff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#8fe0ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#2fb4ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orb">
+      <stop offset="0" stop-color="#2fb4ff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#2fb4ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#28415e" stroke-opacity=".22" stroke-width="1"/>
+    </pattern>
+    <clipPath id="clip"><rect x="1" y="1" width="998" height="298" rx="20"/></clipPath>
+  </defs>
+  <style>
+    text{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+    .float{animation:float 7s ease-in-out infinite}
+    .pulse{animation:pulse 3s ease-in-out infinite}
+    .sweep{animation:sweep 5s ease-in-out infinite}
+    .blink{animation:blink 1s steps(2,start) infinite}
+    .dash{stroke-dasharray:8 12;animation:dash 12s linear infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+    @keyframes sweep{0%{transform:translateX(-420px)}100%{transform:translateX(1200px)}}
+    @keyframes blink{to{opacity:0}}
+    @keyframes dash{to{stroke-dashoffset:-200}}
+    @media(prefers-reduced-motion:reduce){.float,.pulse,.sweep,.blink,.dash{animation:none}}
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="1000" height="300" rx="20" fill="url(#background)"/>
+    <rect width="1000" height="300" fill="url(#grid)"/>
+    <circle cx="850" cy="145" r="220" fill="url(#orb)"/>
+    <circle cx="855" cy="145" r="145" fill="none" stroke="#2fb4ff" stroke-opacity=".14"/>
+    <circle cx="855" cy="145" r="105" fill="none" stroke="#2fb4ff" stroke-opacity=".2" stroke-dasharray="2 8"/>
+    <path d="M720 213 787 119l69 45 77-81m-223 5 88 31 58-74 77 63" fill="none" stroke="#2fb4ff" stroke-opacity=".28" stroke-width="1.5" class="dash"/>
+    <g fill="#8fe0ff" filter="url(#glow)">
+      <circle cx="720" cy="213" r="4" class="pulse"/>
+      <circle cx="787" cy="119" r="5" class="pulse"/>
+      <circle cx="856" cy="164" r="4" class="pulse"/>
+      <circle cx="933" cy="83" r="5" class="pulse"/>
+      <circle cx="808" cy="88" r="3" class="pulse"/>
+      <circle cx="866" cy="14" r="4" class="pulse"/>
+      <circle cx="943" cy="77" r="3" class="pulse"/>
+    </g>
+    <g class="float">
+      <rect x="54" y="38" width="892" height="224" rx="14" fill="#0b1320" fill-opacity=".72" stroke="#28415e" stroke-width="1.2"/>
+      <path d="M55 77h890" stroke="#28415e" stroke-opacity=".8"/>
+      <circle cx="78" cy="58" r="5" fill="#ff6b7a"/>
+      <circle cx="96" cy="58" r="5" fill="#ffc857"/>
+      <circle cx="114" cy="58" r="5" fill="#38d996"/>
+      <text x="500" y="62" text-anchor="middle" fill="#6d89a8" font-size="12">veysel@github: ~/profil</text>
+      <text x="91" y="123" fill="#38d996" font-size="14">$</text>
+      <text x="112" y="123" fill="#a9c5e3" font-size="14">whoami</text>
+      <text x="91" y="170" fill="#8fe0ff" font-size="35" font-weight="800" letter-spacing="3">VEYSEL KUŞ</text>
+      <rect x="91" y="181" width="355" height="2" rx="1" fill="#2fb4ff" opacity=".22"/>
+      <rect x="91" y="181" width="355" height="2" rx="1" fill="url(#shine)" class="sweep"/>
+      <text x="92" y="211" fill="#c9e9ff" font-size="14">Backend sistemleri · Veritabanları · Yerel yapay zekâ</text>
+      <text x="92" y="238" fill="#6d89a8" font-size="12">Bilgisayar Mühendisliği öğrencisi <tspan fill="#2fb4ff">/</tspan> birbirine bağlanan sistemler kuruyorum</text>
+      <rect x="524" y="198" width="8" height="16" rx="1" fill="#8fe0ff" class="blink"/>
+    </g>
+    <rect x="1" y="1" width="998" height="298" rx="20" fill="none" stroke="#24547b" stroke-opacity=".75" stroke-width="1.5"/>
+  </g>
+</svg>
