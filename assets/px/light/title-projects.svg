@@ -33,15 +33,13 @@ text{font-family:'Segoe UI',Inter,-apple-system,'Helvetica Neue',Arial,sans-seri
 .hsd{transform-box:fill-box;transform-origin:center;animation:hsd 9s ease-in-out infinite;}
 .sweep{animation:sweep 9s ease-in-out infinite;}
 .glowb{opacity:0;animation:glowb 9s ease-in-out infinite;}
-.tour{opacity:0;}
 @keyframes hov{0%,34%,100%{transform:translateY(0)}7%,26%{transform:translateY(-8px)}}
 @keyframes hsd{0%,34%,100%{transform:scale(1)}7%,26%{transform:scale(.84);opacity:.45}}
 @keyframes sweep{0%,5%{transform:translateX(0)}28%,100%{transform:translateX(720px)}}
 @keyframes glowb{0%,34%,100%{opacity:0}9%,24%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){
 .c,.f,.dr,.r,.g,.gv{animation:none;opacity:1;transform:none}
-.bob,.pulse,.blink,.b1,.b2,.b3,.sd,.hov,.hsd,.sweep,.glowb,.tour{animation:none}
-.tour0{opacity:1}}
+.bob,.pulse,.blink,.b1,.b2,.b3,.sd,.hov,.hsd,.sweep,.glowb{animation:none}}
 </style>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f7ff"/><stop offset=".55" stop-color="#eaf2ff"/><stop offset="1" stop-color="#f6faff"/></linearGradient>

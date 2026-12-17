@@ -88,7 +88,7 @@ THEMES = {
         "blue_t": "#1f4fd1", "purple_t": "#1f5fd1", "gold_t": "#2a62c9",
         "tile": "#ffffff", "empty": "#dfe6f5", "ext": "#1c3aa8",
         "face1": "#ffffff", "face2": "#e9f0ff", "side": .45, "gloss": .55, "card_side": (-.15, .5),
-        "rim": .95, "wm": .07, "sweep": .6, "tipbg": "#0e1b40", "tiptx": "#ffffff",
+        "rim": .95, "wm": .07, "sweep": .6,
         "blob": .26, "edge": .5, "shadow": "#1d3b9a", "shadow_op": .22,
         # portre: golge -> isik
         "levels": ["#14246b", "#1f45c4", "#2f6bff", "#6f9bff", "#b9cdff"],
@@ -103,7 +103,7 @@ THEMES = {
         "blue_t": "#8fb2ff", "purple_t": "#9fd2ff", "gold_t": "#b5dcff",
         "tile": "#1a2552", "empty": "#25305e", "ext": "#1a2c86",
         "face1": "#26346e", "face2": "#18224d", "side": .6, "gloss": .07, "card_side": (-.6, -.3),
-        "rim": .35, "wm": .09, "sweep": .14, "tipbg": "#eaf2ff", "tiptx": "#0e1b40",
+        "rim": .35, "wm": .09, "sweep": .14,
         "blob": .36, "edge": .55, "shadow": "#000020", "shadow_op": .45,
         "levels": ["#1c2c78", "#2f5fe0", "#4f86ff", "#8fb0ff", "#d6e2ff"],
         "sky0": "#22305f", "bars": ["#2d55c8", "#4a80ff", "#7fa9ff", "#c2d8ff"],
@@ -173,15 +173,13 @@ text{font-family:%(sans)s;}
 .hsd{transform-box:fill-box;transform-origin:center;animation:hsd 9s ease-in-out infinite;}
 .sweep{animation:sweep 9s ease-in-out infinite;}
 .glowb{opacity:0;animation:glowb 9s ease-in-out infinite;}
-.tour{opacity:0;}
 @keyframes hov{0%%,34%%,100%%{transform:translateY(0)}7%%,26%%{transform:translateY(-8px)}}
 @keyframes hsd{0%%,34%%,100%%{transform:scale(1)}7%%,26%%{transform:scale(.84);opacity:.45}}
 @keyframes sweep{0%%,5%%{transform:translateX(0)}28%%,100%%{transform:translateX(720px)}}
 @keyframes glowb{0%%,34%%,100%%{opacity:0}9%%,24%%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){
 .c,.f,.dr,.r,.g,.gv{animation:none;opacity:1;transform:none}
-.bob,.pulse,.blink,.b1,.b2,.b3,.sd,.hov,.hsd,.sweep,.glowb,.tour{animation:none}
-.tour0{opacity:1}}
+.bob,.pulse,.blink,.b1,.b2,.b3,.sd,.hov,.hsd,.sweep,.glowb{animation:none}}
 """
 
 
@@ -275,11 +273,25 @@ def label(x, y, title, ic="code", delay=0.0, size=17):
             f'<text x="{x + 28}" y="{y}" font-size="{size}" font-weight="800" fill="url(#tg)">{escape(title)}</text></g>')
 
 
-def pill(x, y, text, i, h=22, fs=11):
-    w = len(text) * fs * .6 + 20
+PILL_ICON = 17  # etiket ikonunun kapladigi genislik
+
+
+def pill_width(text, fs, with_icon=False):
+    return len(text) * fs * .6 + 20 + (PILL_ICON if with_icon else 0)
+
+
+def pill(x, y, text, i, h=22, fs=11, uri=None):
+    """Hap seklinde etiket; uri verilirse yazinin solunda ikon."""
+    w = pill_width(text, fs, bool(uri))
     a = acc(i)
-    return (f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{a}" fill-opacity=".12" stroke="{a}" stroke-opacity=".45"/>'
-            f'<text class="m" x="{x + w / 2:.1f}" y="{y + h / 2 + fs * .36:.1f}" text-anchor="middle" font-size="{fs}" font-weight="600" fill="{acc_t(i)}">{escape(text)}</text>'), w
+    out = f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{a}" fill-opacity=".12" stroke="{a}" stroke-opacity=".45"/>'
+    tx = x + w / 2
+    if uri:
+        s_ = h - 8
+        out += f'<image href="{uri}" x="{x + 8:.1f}" y="{y + 4}" width="{s_}" height="{s_}"/>'
+        tx += PILL_ICON / 2
+    out += f'<text class="m" x="{tx:.1f}" y="{y + h / 2 + fs * .36:.1f}" text-anchor="middle" font-size="{fs}" font-weight="600" fill="{acc_t(i)}">{escape(text)}</text>'
+    return out, w
 
 
 # ---------------------------------------------------------------- 5x7 piksel font
@@ -389,8 +401,6 @@ def fetch_contrib(user):
     return contrib_demo()
 
 
-AY_TAM = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-GUN_TAM = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 
 
@@ -679,7 +689,7 @@ def build_skyline(days):
     weeks = max(x["week"] for x in days) + 1
     # hafif egim: 3D hissi kalsin ama tarih eksenleri rahat okunsun
     ux, uy, vx, vy = 13.0 * 53 / max(weeks, 53), 0.7, -3.0, 12.0
-    ox, oy = 96, 216
+    ox, oy = 96, 166
     th = 9
     h = round(oy + weeks * uy + 7.5 * vy + th + 34)
     out = [svg_open(h), panel(W, h), label(28, 40, "katkılar", "chart")]
@@ -733,36 +743,6 @@ def build_skyline(days):
         right = poly([up(B), up(C), C, B], shade(col, -.32), edge)
         out.append(f'<g class="r"{d(t)}>{front}{right}{top}</g>')
     out.extend(lab)
-    # en yogun gunleri sirayla gosteren balonlar (README'de gercek hover olmadigi icin)
-    picks = sorted(sorted((x for x in days if x["count"] > 0), key=lambda q: -q["count"])[:5], key=lambda q: q["date"])
-    n, slot = len(picks), 3.0
-    if n:
-        sp = 100 / n
-        out.append(f"<style>.tour{{animation:tour {n * slot:.0f}s linear infinite}}"
-                   f"@keyframes tour{{0%{{opacity:0;transform:translateY(8px)}}{sp * .1:.2f}%{{opacity:1;transform:none}}"
-                   f"{sp * .85:.2f}%{{opacity:1;transform:none}}{sp * .95:.2f}%{{opacity:0}}100%{{opacity:0}}}}</style>")
-    for i, x in enumerate(picks):
-        w, dd, c = x["week"], x["dow"], x["count"]
-        z = 5 + 25 * math.log1p(c) / math.log1p(cmax)
-        A, B, C, D = P(w + g, dd + g, z), P(w + 1 - g, dd + g, z), P(w + 1 - g, dd + 1 - g, z), P(w + g, dd + 1 - g, z)
-        A0, B0, C0, D0 = P(w + g, dd + g), P(w + 1 - g, dd + g), P(w + 1 - g, dd + 1 - g), P(w + g, dd + 1 - g)
-        cx_ = (A[0] + C[0]) / 2
-        ty_ = min(A[1], B[1])
-        yy, mm, dday = map(int, x["date"].split("-"))
-        when = f"{dday} {AY_TAM[mm - 1]} {yy} {GUN_TAM[dt.date(yy, mm, dday).weekday()]}"
-        bw, bh = max(150, len(when) * 6.4 + 24), 44
-        bx = min(max(cx_ - bw / 2, 20), W - 20 - bw)
-        by = ty_ - bh - 16
-        hl = f' fill="#ffffff" fill-opacity=".35" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"'
-        out.append(f'<g class="tour{" tour0" if i == 0 else ""}" style="animation-delay:{2.4 + i * slot:.1f}s">'
-                   + poly([A, B, C, D], "#ffffff", hl[16:] if False else hl.replace(' fill="#ffffff"', ""))
-                   + poly([D, C, C0, D0], "none", ' stroke="#ffffff" stroke-width="1.4" stroke-opacity=".8"')
-                   + poly([B, C, C0, B0], "none", ' stroke="#ffffff" stroke-width="1.4" stroke-opacity=".8"')
-                   + f'<g filter="url(#sh)"><rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.0f}" height="{bh}" rx="11" fill="{T["tipbg"]}"/>'
-                   + f'<polygon points="{cx_ - 7:.1f},{by + bh - .5:.1f} {cx_ + 7:.1f},{by + bh - .5:.1f} {cx_:.1f},{by + bh + 8:.1f}" fill="{T["tipbg"]}"/></g>'
-                   + f'<text x="{bx + 12:.1f}" y="{by + 19:.1f}" font-size="15" font-weight="800" fill="{T["tiptx"]}">{c}'
-                   + f'<tspan font-size="12" font-weight="500"> katkı</tspan></text>'
-                   + f'<text x="{bx + 12:.1f}" y="{by + 35:.1f}" font-size="11.5" fill="{T["tiptx"]}" fill-opacity=".8">{when}</text></g>')
     # istatistik kartlari (tek sira)
     chips = [(f"{st['total']}", "toplam katkı · son 1 yıl"),
              (f"{st['current']} gün", "güncel seri"),
@@ -800,13 +780,21 @@ def wrap(text, n):
 
 
 DESC_WRAP = 58
+# proje etiketlerinin ikonlari (assets/icons)
+TAG_ICONS = {
+    "C#": "@cs", "ASP.NET Core MVC": "@mvc", "ASP.NET MVC": "@mvc", "Web API": "@webapi", "JWT": "@jwt",
+    "MSSQL": "@mssql", "Toastr": "@toastr", "JavaScript": "@js", "HTML5": "@html", "CSS3": "@css",
+    "Python": "@py", "Qiskit": "@qiskit", "OpenCV": "@opencv", "NumPy": "@numpy", "ADB": "@android",
+    "Pydantic": "@pydantic", "Pytest": "@pytest", "TypeScript": "@ts", "Node.js": "@nodejs",
+    "Fastify": "@fastify", "PostgreSQL": "@postgresql", "Redis": "@redis", "Docker": "@docker", "Ollama": "@ollama",
+}
 TAG_FS = 10.5
 
 
 def tag_rows(tags, cw=420):
     rows, x, row = [], 20, []
     for tag in tags:
-        w = len(tag) * TAG_FS * .6 + 20
+        w = pill_width(tag, TAG_FS, tag in TAG_ICONS)
         if row and x + w > cw - 20:
             rows.append(row)
             row, x = [], 20
@@ -867,7 +855,8 @@ def build_card(p, idx, col, h):
     j = 0
     for r, row in enumerate(tag_rows(p["tags"])):
         for x, tag in row:
-            pp, _ = pill(x + 2, ty + r * 28, tag, j, h=22, fs=TAG_FS)
+            pp, _ = pill(x + 2, ty + r * 28, tag, j, h=22, fs=TAG_FS,
+                         uri=icon_data(TAG_ICONS[tag]) if tag in TAG_ICONS else None)
             out.append(f'<g class="f"{d(t + .3 + j * .05)}>{pp}</g>')
             j += 1
     out.append("</g></g></svg>")
