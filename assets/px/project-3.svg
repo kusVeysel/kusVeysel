@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="151" viewBox="0 0 420 151">
+<style>
+text{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;}
+.c{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards;}
+.f{opacity:0;animation:fade .6s ease-out forwards;}
+.glow{filter:url(#glow);}
+.pulse{animation:pulse 4s ease-in-out infinite;}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.c,.f{animation:none;opacity:1}.pulse{animation:none}}
+</style>
+<defs>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+<feGaussianBlur stdDeviation="2.2" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<rect x="1" y="1" width="418" height="149" rx="12" fill="#0d1117" stroke="#0b2a4a" stroke-width="1.2"/><rect class="c glow" x="18" y="20" width="11" height="11" rx="2" fill="#2fb4ff" style="animation-delay:0.20s"/><text class="f" x="38" y="30" font-size="14" font-weight="700" fill="#8fe0ff" style="animation-delay:0.20s">Manav Sepeti</text><text class="f" x="402" y="30" text-anchor="end" font-size="10" fill="#5b7a99" style="animation-delay:0.20s">herkese açık</text><text class="f" x="18" y="58" font-size="11.5" fill="#c9e9ff" style="animation-delay:0.30s">Temel ve ileri seviye JavaScript konularını içeren</text><text class="f" x="18" y="75" font-size="11.5" fill="#c9e9ff" style="animation-delay:0.35s">uygulamalı proje derlemesi.</text><g class="f" style="animation-delay:0.50s"><rect x="18" y="102" width="8" height="8" rx="1.5" fill="#2fb4ff"/><text x="31" y="110" font-size="10.5" fill="#5b7a99">JavaScript</text></g><g class="f" style="animation-delay:0.55s"><rect x="106.0" y="102" width="8" height="8" rx="1.5" fill="#1683d6"/><text x="119.0" y="110" font-size="10.5" fill="#5b7a99">HTML5</text></g><g class="f" style="animation-delay:0.60s"><rect x="161.0" y="102" width="8" height="8" rx="1.5" fill="#0d4f8a"/><text x="174.0" y="110" font-size="10.5" fill="#5b7a99">CSS3</text></g><g class="f" style="animation-delay:0.65s"><rect x="209.4" y="102" width="8" height="8" rx="1.5" fill="#2fb4ff"/><text x="222.4" y="110" font-size="10.5" fill="#5b7a99">Toastr</text></g></svg>

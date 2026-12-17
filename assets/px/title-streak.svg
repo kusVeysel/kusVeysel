@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="52" viewBox="0 0 860 52">
+<style>
+text{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;}
+.c{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards;}
+.f{opacity:0;animation:fade .6s ease-out forwards;}
+.glow{filter:url(#glow);}
+.pulse{animation:pulse 4s ease-in-out infinite;}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.c,.f{animation:none;opacity:1}.pulse{animation:none}}
+</style>
+<defs>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+<feGaussianBlur stdDeviation="2.2" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<g class="f" style="animation-delay:0.00s"><rect x="28" y="23" width="9" height="9" rx="1.5" fill="#2fb4ff" class="glow"/><text x="44" y="32" font-size="14" font-weight="700" fill="#c9e9ff">katkılar</text><text x="124.8" y="32" font-size="12" fill="#5b7a99">git log --since=&#x27;1 yıl&#x27;</text></g></svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="188" viewBox="0 0 420 188">
+<style>
+text{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;}
+.c{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards;}
+.f{opacity:0;animation:fade .6s ease-out forwards;}
+.glow{filter:url(#glow);}
+.pulse{animation:pulse 4s ease-in-out infinite;}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.c,.f{animation:none;opacity:1}.pulse{animation:none}}
+</style>
+<defs>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+<feGaussianBlur stdDeviation="2.2" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<rect x="1" y="1" width="418" height="186" rx="12" fill="#0d1117" stroke="#0b2a4a" stroke-width="1.2"/><rect class="c glow" x="18" y="20" width="11" height="11" rx="2" fill="#2fb4ff" style="animation-delay:0.20s"/><text class="f" x="38" y="30" font-size="14" font-weight="700" fill="#8fe0ff" style="animation-delay:0.20s">CocGanimetBotu</text><text class="f" x="402" y="30" text-anchor="end" font-size="10" fill="#5b7a99" style="animation-delay:0.20s">herkese açık</text><text class="f" x="18" y="58" font-size="11.5" fill="#c9e9ff" style="animation-delay:0.30s">Clash of Clans için görüntü işlemeye dayalı otonom</text><text class="f" x="18" y="75" font-size="11.5" fill="#c9e9ff" style="animation-delay:0.35s">ganimet botu: ekran tanıma, OCR ile ganimet okuma,</text><text class="f" x="18" y="92" font-size="11.5" fill="#c9e9ff" style="animation-delay:0.40s">durum makinesiyle rakip arama → saldırı → köye dönüş</text><text class="f" x="18" y="109" font-size="11.5" fill="#c9e9ff" style="animation-delay:0.45s">döngüsü. 400+ canlı saldırı, saatte ~50M altın+iksir.</text><g class="f" style="animation-delay:0.50s"><rect x="18" y="136" width="8" height="8" rx="1.5" fill="#2fb4ff"/><text x="31" y="144" font-size="10.5" fill="#5b7a99">Python</text></g><g class="f" style="animation-delay:0.55s"><rect x="79.6" y="136" width="8" height="8" rx="1.5" fill="#1683d6"/><text x="92.6" y="144" font-size="10.5" fill="#5b7a99">OpenCV</text></g><g class="f" style="animation-delay:0.60s"><rect x="141.2" y="136" width="8" height="8" rx="1.5" fill="#0d4f8a"/><text x="154.2" y="144" font-size="10.5" fill="#5b7a99">NumPy</text></g><g class="f" style="animation-delay:0.65s"><rect x="196.2" y="136" width="8" height="8" rx="1.5" fill="#2fb4ff"/><text x="209.2" y="144" font-size="10.5" fill="#5b7a99">ADB</text></g><g class="f" style="animation-delay:0.70s"><rect x="238.0" y="136" width="8" height="8" rx="1.5" fill="#1683d6"/><text x="251.0" y="144" font-size="10.5" fill="#5b7a99">Pydantic</text></g><g class="f" style="animation-delay:0.75s"><rect x="312.8" y="136" width="8" height="8" rx="1.5" fill="#0d4f8a"/><text x="325.8" y="144" font-size="10.5" fill="#5b7a99">Pytest</text></g></svg>

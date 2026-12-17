@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250">
+<style>
+text{font-family:'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;}
+.c{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards;}
+.f{opacity:0;animation:fade .6s ease-out forwards;}
+.glow{filter:url(#glow);}
+.pulse{animation:pulse 4s ease-in-out infinite;}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.c,.f{animation:none;opacity:1}.pulse{animation:none}}
+</style>
+<defs>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+<feGaussianBlur stdDeviation="2.2" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<rect x="1" y="1" width="858" height="248" rx="12" fill="#0d1117" stroke="#0b2a4a" stroke-width="1.2"/><g class="f" style="animation-delay:0.00s"><rect x="28" y="27" width="9" height="9" rx="1.5" fill="#2fb4ff" class="glow"/><text x="44" y="36" font-size="14" font-weight="700" fill="#c9e9ff">hakkımda</text><text x="124.8" y="36" font-size="12" fill="#5b7a99">git log --graph --oneline</text></g><rect class="f" x="43" y="75" width="3" height="22" fill="#0d4f8a" style="animation-delay:0.30s"/><rect class="c glow" x="39" y="62" width="11" height="11" rx="2" fill="#8fe0ff" style="animation-delay:0.30s"/><text class="f" x="64" y="72" font-size="13" fill="#c9e9ff" style="animation-delay:0.35s"><tspan fill="#5b7a99">125f983</tspan>  <tspan fill="#2fb4ff" font-weight="700">(HEAD → main) </tspan>C# / .NET ve MSSQL ile web uygulamaları geliştiriyor</text><rect class="f" x="43" y="105" width="3" height="22" fill="#0d4f8a" style="animation-delay:0.52s"/><rect class="c glow" x="39" y="92" width="11" height="11" rx="2" fill="#2fb4ff" style="animation-delay:0.52s"/><text class="f" x="64" y="102" font-size="13" fill="#c9e9ff" style="animation-delay:0.57s"><tspan fill="#5b7a99">6892961</tspan>  YOLO ile bot tasarımı ve görüntü işleme üzerine çalışıyor</text><rect class="f" x="43" y="135" width="3" height="22" fill="#0d4f8a" style="animation-delay:0.74s"/><rect class="c glow" x="39" y="122" width="11" height="11" rx="2" fill="#2fb4ff" style="animation-delay:0.74s"/><text class="f" x="64" y="132" font-size="13" fill="#c9e9ff" style="animation-delay:0.79s"><tspan fill="#5b7a99">19f3d86</tspan>  SSB Kuantum Programlama Hackathonu&#x27;na Python &amp; Qiskit ile katıldı</text><rect class="f" x="43" y="165" width="3" height="22" fill="#0d4f8a" style="animation-delay:0.96s"/><rect class="c glow" x="39" y="152" width="11" height="11" rx="2" fill="#2fb4ff" style="animation-delay:0.96s"/><text class="f" x="64" y="162" font-size="13" fill="#c9e9ff" style="animation-delay:1.01s"><tspan fill="#5b7a99">a183fba</tspan>  ilişkisel modelleme ve SQL optimizasyonu üzerine çalışıyor</text><rect class="f" x="43" y="195" width="3" height="22" fill="#0d4f8a" style="animation-delay:1.18s"/><rect class="c glow" x="39" y="182" width="11" height="11" rx="2" fill="#2fb4ff" style="animation-delay:1.18s"/><text class="f" x="64" y="192" font-size="13" fill="#c9e9ff" style="animation-delay:1.23s"><tspan fill="#5b7a99">31f402e</tspan>  temiz, sürdürülebilir ve ölçeklenebilir backend sistemleri kuruyor</text><rect class="c glow" x="39" y="212" width="11" height="11" rx="2" fill="#2fb4ff" style="animation-delay:1.40s"/><text class="f" x="64" y="222" font-size="13" fill="#c9e9ff" style="animation-delay:1.45s"><tspan fill="#5b7a99">f60fc2f</tspan>  init: Bilgisayar Mühendisliği öğrencisi, backend &amp; veritabanı odaklı</text></svg>
