@@ -1,18 +1,31 @@
 #!/usr/bin/env python3
 """
-kusVeysel profil README'si icin kareli, parlayan mavi SVG'ler uretir.
+kusVeysel profil README'si icin animasyonlu, 3D gorunumlu SVG'ler uretir.
 
 Calistirma:
   python scripts/generate.py
 
+Her gorsel iki temada uretilir:
+  assets/px/light/*.svg  -> GitHub acik tema (varsayilan)
+  assets/px/dark/*.svg   -> GitHub koyu tema (README'de <picture> ile secilir)
+
+Renkler: ana renk mavi, yaninda mor ve altin sarisi. Arka plan siyah degil;
+acik temada beyaza yakin pastel gecis, koyu temada lacivert-mor gecis.
+
 Portre icin assets/photo.png (veya ben.jpeg) kullanilir, yoksa GitHub profil
-fotografin indirilir. Seri ve katki grafigi README'de canli servislerden gelir
-(streak-stats ve ghchart), bu script onlari uretmez.
+fotografi indirilir. Katki sehri (3D) GitHub'in herkese acik katki
+takviminden gelir; olmazsa GITHUB_TOKEN ile GraphQL denenir, o da olmazsa
+ornek veri kullanilir.
 """
 import base64
+import datetime as dt
 import hashlib
 import io
+import itertools
+import json
 import math
+import os
+import re
 import urllib.request
 from html import escape
 from pathlib import Path
@@ -26,7 +39,8 @@ CONFIG = {
     "hero_word": "VEYSEL",
     "full_name": "Veysel Kuş",
     "tagline": "Backend & Veritabanı Geliştiricisi",
-    "sub": "Bilgisayar Mühendisliği öğrencisi · C# / .NET · MSSQL · YOLO · Qiskit",
+    "sub": "Bilgisayar Mühendisliği öğrencisi",
+    "hero_pills": ["C# / .NET", "MSSQL", "YOLO", "Qiskit"],
     # git log tarzinda "hakkimda" satirlari (en yeni en ustte)
     "about": [
         "C# / .NET ve MSSQL ile web uygulamaları geliştiriyor",
@@ -44,7 +58,6 @@ CONFIG = {
         ("@mvc", "ASP.NET MVC"), ("@webapi", "Web API"), ("@jwt", "JWT"), ("@mssql", "MSSQL"),
         ("@toastr", "Toastr"), ("@yolo", "YOLO"), ("@qiskit", "Qiskit"),
     ],
-    # eski README'deki projeler, aciklamalar ve etiketler birebir
     "projects": [
         {"name": "ElektronikSatis", "title": "Voltix — Elektronik Satış",
          "desc": "Katmanlı mimari ve SOLID prensipleriyle geliştirilmiş e-ticaret uygulaması: mağaza vitrini, JWT ile korunan yönetim paneli ve REST API.",
@@ -67,66 +80,166 @@ CONFIG = {
     ],
 }
 
-# ---------------------------------------------------------------- renkler
-BG = "#0d1117"
-EMPTY = "#111b2a"
-LEVELS = ["#0b2a4a", "#0d4f8a", "#1683d6", "#2fb4ff", "#8fe0ff"]  # koyu -> parlak
-TEXT = "#c9e9ff"
-DIM = "#5b7a99"
-ACCENT = "#2fb4ff"
-HOT = "#8fe0ff"
-FONT = "'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
+# ---------------------------------------------------------------- temalar
+THEMES = {
+    "light": {
+        "bg1": "#f3f7ff", "bg2": "#f5f0ff", "bg3": "#fff8e6",
+        "text": "#16213e", "dim": "#5e6b8a",
+        "blue": "#2f6bff", "purple": "#8b5cf6", "gold": "#f5b301",
+        "blue_t": "#1f4fd1", "purple_t": "#6d3fe0", "gold_t": "#a86a00",
+        "tile": "#ffffff", "empty": "#dfe6f5", "ext": "#4b36b8",
+        "blob": .30, "edge": .55, "shadow": "#3b2fa0", "shadow_op": .22,
+        # portre: golge -> isik
+        "levels": ["#1d2a7a", "#2f5bea", "#6c4ee8", "#a98bfa", "#f6c343"],
+        # katki sehri: bos, 1..4
+        "sky0": "#e3e9f6", "sky": ["#a9c8ff", "#4f86ff", "#8b5cf6", "#f5b301"],
+        "plate": "#eef1fb",
+    },
+    "dark": {
+        "bg1": "#0f1a3d", "bg2": "#1b1546", "bg3": "#2a1f3d",
+        "text": "#e8edff", "dim": "#9aa6cf",
+        "blue": "#4f86ff", "purple": "#a07cff", "gold": "#ffc83d",
+        "blue_t": "#7ea6ff", "purple_t": "#b9a0ff", "gold_t": "#ffd36b",
+        "tile": "#1a2552", "empty": "#25305e", "ext": "#2c2184",
+        "blob": .42, "edge": .6, "shadow": "#000020", "shadow_op": .45,
+        "levels": ["#22307e", "#3a6dff", "#7d5cff", "#b9a0ff", "#ffd166"],
+        "sky0": "#26315f", "sky": ["#3557c4", "#4f86ff", "#9b7bff", "#ffc83d"],
+        "plate": "#1a2350",
+    },
+}
+T = THEMES["light"]  # main() temayi degistirir
 
+SANS = "'Segoe UI',Inter,-apple-system,'Helvetica Neue',Arial,sans-serif"
+MONO = "'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 W = 860  # tum SVG'lerin genisligi
 
 
+def acc(i):
+    """Sirayla mavi, mor, altin."""
+    return (T["blue"], T["purple"], T["gold"])[i % 3]
+
+
+def acc_t(i):
+    """Yazi icin okunakli tonu."""
+    return (T["blue_t"], T["purple_t"], T["gold_t"])[i % 3]
+
+
+def shade(hex_color, k):
+    """k<0 koyulastirir, k>0 acar."""
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    if k < 0:
+        r, g, b = (int(c * (1 + k)) for c in (r, g, b))
+    else:
+        r, g, b = (int(c + (255 - c) * k) for c in (r, g, b))
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+
+# ---------------------------------------------------------------- ortak SVG parcalari
+CSS = """
+text{font-family:%(sans)s;}
+.m{font-family:%(mono)s;}
+.c{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards;}
+.f{opacity:0;animation:fade .7s ease-out forwards;}
+.dr{opacity:0;animation:drop .75s cubic-bezier(.2,1.3,.4,1) forwards;}
+.r{transform-box:fill-box;transform-origin:50%% 100%%;transform:scaleY(0);animation:rise .9s cubic-bezier(.2,1.25,.4,1) forwards;}
+.g{transform-box:fill-box;transform-origin:0 50%%;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.3,.9,.3,1) forwards;}
+.gv{transform-box:fill-box;transform-origin:50%% 0;transform:scaleY(0);animation:growv 1.6s cubic-bezier(.3,.9,.3,1) forwards;}
+.bob{animation:bob 3.4s ease-in-out infinite;}
+.pulse{animation:pulse 2.6s ease-in-out infinite;}
+.blink{animation:blink 1.1s steps(1) infinite;}
+.b1,.b2,.b3{transform-box:fill-box;transform-origin:center;}
+.b1{animation:d1 14s ease-in-out infinite alternate;}
+.b2{animation:d2 18s ease-in-out infinite alternate;}
+.b3{animation:d3 11s ease-in-out infinite alternate;}
+.w1{animation:wave 10s linear infinite;}
+.w2{animation:wave 15s linear infinite reverse;}
+.w3{animation:wave 7s linear infinite;}
+@keyframes pop{0%%{opacity:0;transform:scale(.2)}100%%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes drop{0%%{opacity:0;transform:translateY(-28px)}100%%{opacity:1;transform:none}}
+@keyframes rise{to{transform:scaleY(1)}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes growv{to{transform:scaleY(1)}}
+@keyframes bob{0%%,100%%{transform:translateY(0)}50%%{transform:translateY(-6px)}}
+@keyframes pulse{0%%,100%%{opacity:1}50%%{opacity:.5}}
+@keyframes blink{0%%{opacity:1}50%%{opacity:0}}
+@keyframes d1{to{transform:translate(70px,30px) scale(1.18)}}
+@keyframes d2{to{transform:translate(-80px,25px) scale(.88)}}
+@keyframes d3{to{transform:translate(50px,-40px) scale(1.22)}}
+@keyframes wave{to{transform:translateX(-%(half)dpx)}}
+@media (prefers-reduced-motion:reduce){
+.c,.f,.dr,.r,.g,.gv{animation:none;opacity:1;transform:none}
+.bob,.pulse,.blink,.b1,.b2,.b3,.w1,.w2,.w3{animation:none}}
+"""
+
+
 def svg_open(h, w=W):
+    t = T
+    tgw = round(w * 0.7)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
-<style>
-text{{font-family:{FONT};}}
-.c{{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1) forwards;}}
-.f{{opacity:0;animation:fade .6s ease-out forwards;}}
-.glow{{filter:url(#glow);}}
-.pulse{{animation:pulse 4s ease-in-out infinite;}}
-@keyframes pop{{0%{{opacity:0;transform:scale(.2)}}100%{{opacity:1;transform:scale(1)}}}}
-@keyframes fade{{from{{opacity:0;transform:translateY(4px)}}to{{opacity:1;transform:none}}}}
-@keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.75}}}}
-@media (prefers-reduced-motion:reduce){{.c,.f{{animation:none;opacity:1}}.pulse{{animation:none}}}}
-</style>
+<style>{CSS % {"sans": SANS, "mono": MONO, "half": W // 2}}</style>
 <defs>
-<filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-<feGaussianBlur stdDeviation="2.2" result="b"/>
-<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-</filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t['bg1']}"/><stop offset=".55" stop-color="{t['bg2']}"/><stop offset="1" stop-color="{t['bg3']}"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t['blue']}"/><stop offset=".5" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['gold']}"/></linearGradient>
+<linearGradient id="bdv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t['gold']}"/><stop offset=".45" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['blue']}"/></linearGradient>
+<linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{tgw}" y2="0" spreadMethod="repeat">
+<stop offset="0" stop-color="{t['blue']}"/><stop offset=".25" stop-color="{t['purple']}"/><stop offset=".5" stop-color="{t['gold']}"/><stop offset=".75" stop-color="{t['purple']}"/><stop offset="1" stop-color="{t['blue']}"/>
+<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="{tgw} 0" dur="8s" repeatCount="indefinite"/>
+</linearGradient>
+<radialGradient id="rb"><stop offset="0" stop-color="{t['blue']}" stop-opacity="{t['blob']}"/><stop offset="1" stop-color="{t['blue']}" stop-opacity="0"/></radialGradient>
+<radialGradient id="rp"><stop offset="0" stop-color="{t['purple']}" stop-opacity="{t['blob']}"/><stop offset="1" stop-color="{t['purple']}" stop-opacity="0"/></radialGradient>
+<radialGradient id="ry"><stop offset="0" stop-color="{t['gold']}" stop-opacity="{t['blob'] * .8:.2f}"/><stop offset="1" stop-color="{t['gold']}" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="{t['shadow']}" flood-opacity="{t['shadow_op']}"/></filter>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="clip"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16"/></clipPath>
 </defs>
 """
 
 
-def panel(w, h):
-    return f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="12" fill="{BG}" stroke="{LEVELS[0]}" stroke-width="1.2"/>'
+def panel(w, h, blobs=True):
+    """Pastel gecisli, hareketli renk lekeli, gradyan kenarli kart."""
+    out = [f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="url(#bg)"/>']
+    if blobs:
+        r = max(110, min(220, h * .75))
+        out.append('<g clip-path="url(#clip)">'
+                   f'<circle class="b1" cx="{w * .12:.0f}" cy="{h * .15:.0f}" r="{r:.0f}" fill="url(#rb)"/>'
+                   f'<circle class="b2" cx="{w * .88:.0f}" cy="{h * .3:.0f}" r="{r * 1.1:.0f}" fill="url(#rp)"/>'
+                   f'<circle class="b3" cx="{w * .55:.0f}" cy="{h * .95:.0f}" r="{r * .9:.0f}" fill="url(#ry)"/>'
+                   '</g>')
+    out.append(f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="none" stroke="url(#bd)" stroke-width="1.6" stroke-opacity="{T["edge"]}"/>')
+    return "".join(out)
 
 
 def d(t):
     return f' style="animation-delay:{t:.2f}s"'
 
 
-def cell(x, y, s, color, delay, r=1.5):
-    return f'<rect class="c" x="{x:.1f}" y="{y:.1f}" width="{s:.1f}" height="{s:.1f}" rx="{r}" fill="{color}"{d(delay)}/>'
+def iso_cube(cx, cy, r, color):
+    """Izometrik kup: ust acik, sol ana renk, sag koyu."""
+    k = .866 * r
+    top = f"{cx:.1f},{cy - r:.1f} {cx + k:.1f},{cy - r / 2:.1f} {cx:.1f},{cy:.1f} {cx - k:.1f},{cy - r / 2:.1f}"
+    left = f"{cx - k:.1f},{cy - r / 2:.1f} {cx:.1f},{cy:.1f} {cx:.1f},{cy + r:.1f} {cx - k:.1f},{cy + r / 2:.1f}"
+    right = f"{cx:.1f},{cy:.1f} {cx + k:.1f},{cy - r / 2:.1f} {cx + k:.1f},{cy + r / 2:.1f} {cx:.1f},{cy + r:.1f}"
+    return (f'<polygon points="{top}" fill="{shade(color, .35)}"/>'
+            f'<polygon points="{left}" fill="{color}"/>'
+            f'<polygon points="{right}" fill="{shade(color, -.3)}"/>')
 
 
-def label(x, y, title, cmd, delay=0.0):
-    """'■ about  git log --graph' tarzi bolum basligi."""
+def label(x, y, title, cmd, delay=0.0, size=17):
+    """Kup ikonlu, akan gradyanli bolum basligi."""
+    tw = len(title) * size * .6
     return (f'<g class="f"{d(delay)}>'
-            f'<rect x="{x}" y="{y-9}" width="9" height="9" rx="1.5" fill="{ACCENT}" class="glow"/>'
-            f'<text x="{x+16}" y="{y}" font-size="14" font-weight="700" fill="{TEXT}">{escape(title)}</text>'
-            f'<text x="{x+16+len(title)*8.6+12}" y="{y}" font-size="12" fill="{DIM}">{escape(cmd)}</text></g>')
+            f'<g class="bob">{iso_cube(x + 8, y - 7, 8, T["blue"])}</g>'
+            f'<text x="{x + 24}" y="{y}" font-size="{size}" font-weight="800" fill="url(#tg)">{escape(title)}</text>'
+            f'<text class="m" x="{x + 24 + tw + 14:.0f}" y="{y}" font-size="11.5" fill="{T["dim"]}">{escape(cmd)}</text></g>')
 
 
-def level(v, vmax):
-    if v <= 0:
-        return None
-    q = math.log1p(v) / math.log1p(vmax) if vmax else 0
-    return LEVELS[min(4, int(q * 4.999))]
+def pill(x, y, text, i, h=22, fs=11):
+    w = len(text) * fs * .6 + 20
+    a = acc(i)
+    return (f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{a}" fill-opacity=".12" stroke="{a}" stroke-opacity=".45"/>'
+            f'<text class="m" x="{x + w / 2:.1f}" y="{y + h / 2 + fs * .36:.1f}" text-anchor="middle" font-size="{fs}" font-weight="600" fill="{acc_t(i)}">{escape(text)}</text>'), w
 
 
 # ---------------------------------------------------------------- 5x7 piksel font
@@ -161,10 +274,11 @@ FONT5 = {
 }
 TR_MAP = str.maketrans("ÇĞİÖŞÜ", "CGIOSU")
 
+
 # ---------------------------------------------------------------- veri
 def http_get(url, token=None, data=None):
     req = urllib.request.Request(url, data=data)
-    req.add_header("User-Agent", "kusVeysel-readme")
+    req.add_header("User-Agent", "readme-generator")
     if token:
         req.add_header("Authorization", f"bearer {token}")
     if data:
@@ -172,6 +286,93 @@ def http_get(url, token=None, data=None):
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read()
 
+
+def _attrs(tag):
+    return dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
+
+
+def contrib_from_html(user):
+    """GitHub'in herkese acik katki takvimi (token gerekmez)."""
+    html = http_get(f"https://github.com/users/{user}/contributions").decode("utf-8", "replace")
+    tips = {}
+    for tag, txt in re.findall(r"<tool-tip([^>]*)>([^<]*)</tool-tip>", html):
+        tips[_attrs(tag).get("for", "")] = txt
+    days = []
+    for tag in re.findall(r"<td[^>]*data-date[^>]*>", html):
+        a = _attrs(tag)
+        m = re.match(r"contribution-day-component-(\d+)-(\d+)", a.get("id", ""))
+        if not m:
+            continue
+        n = re.match(r"(\d+) contribution", tips.get(a["id"], "").replace(",", ""))
+        days.append({"date": a["data-date"], "dow": int(m.group(1)), "week": int(m.group(2)),
+                     "level": int(a.get("data-level", 0)), "count": int(n.group(1)) if n else 0})
+    return days
+
+
+def contrib_from_graphql(user, token):
+    q = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
+      weeks{contributionDays{date weekday contributionCount contributionLevel}}}}}}"""
+    res = json.loads(http_get("https://api.github.com/graphql", token,
+                              json.dumps({"query": q, "variables": {"login": user}}).encode()))
+    lv = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
+    weeks = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    return [{"date": x["date"], "dow": x["weekday"], "week": wi, "level": lv.get(x["contributionLevel"], 0),
+             "count": x["contributionCount"]} for wi, w in enumerate(weeks) for x in w["contributionDays"]]
+
+
+def contrib_demo():
+    start = dt.date.today() - dt.timedelta(days=364)
+    start -= dt.timedelta(days=(start.weekday() + 1) % 7)  # pazar
+    days = []
+    for i in range((dt.date.today() - start).days + 1):
+        day = start + dt.timedelta(days=i)
+        v = max(0, int(6 * math.sin(i * .09) + 4 * math.sin(i * .41) + (i * 7919 % 13) - 6))
+        days.append({"date": day.isoformat(), "dow": i % 7, "week": i // 7, "count": v,
+                     "level": 0 if v == 0 else min(4, 1 + v // 3)})
+    return days
+
+
+def fetch_contrib(user):
+    try:
+        days = contrib_from_html(user)
+        if len(days) > 300:
+            return days
+    except Exception as e:  # noqa
+        print("katki takvimi okunamadi:", e)
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        try:
+            return contrib_from_graphql(user, token)
+        except Exception as e:  # noqa
+            print("GraphQL hatasi:", e)
+    print("UYARI: ornek katki verisi kullaniliyor")
+    return contrib_demo()
+
+
+AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
+
+
+def contrib_stats(days):
+    days = sorted(days, key=lambda x: x["date"])
+    counts = [x["count"] for x in days]
+    total = sum(counts)
+    longest = run = 0
+    for c in counts:
+        run = run + 1 if c > 0 else 0
+        longest = max(longest, run)
+    cur, i = 0, len(counts) - 1
+    if i >= 0 and counts[i] == 0:
+        i -= 1  # bugun henuz katki yoksa seri bozulmus sayilmaz
+    while i >= 0 and counts[i] > 0:
+        cur += 1
+        i -= 1
+    best = max(days, key=lambda x: x["count"]) if days else None
+    best_txt = "—"
+    if best and best["count"]:
+        y, m, dd = map(int, best["date"].split("-"))
+        best_txt = f"{dd} {AYLAR[m - 1]}"
+    return {"total": total, "current": cur, "longest": longest,
+            "best": best["count"] if best else 0, "best_day": best_txt}
 
 
 # ---------------------------------------------------------------- portre
@@ -195,7 +396,6 @@ def load_portrait(avatar_url, n=46):
     box = img.getchannel("A").getbbox()
     if box and box != (0, 0, img.width, img.height):
         img = img.crop(box)  # seffaf PNG: sadece kisiyi al
-    # kareye kirp: yatayda ortala, dikeyde ustten (bas kesilmesin)
     s = min(img.size)
     left = (img.width - s) // 2
     top = 0 if img.height > img.width else (img.height - s) // 2
@@ -208,7 +408,6 @@ def load_portrait(avatar_url, n=46):
     has_alpha = min(al[x, y] for x in range(n) for y in range(n)) < 250
     bgmask = [[False] * n for _ in range(n)]
     if not has_alpha:
-        # seffaf degilse: kenardan baslayip arka plan rengine benzeyen bolgeyi sil
         border = [cp[x, y] for x in range(n) for y in (0, n - 1)] + \
                  [cp[x, y] for y in range(n) for x in (0, n - 1)]
         br = sorted(border, key=sum)[len(border) // 2]
@@ -223,11 +422,11 @@ def load_portrait(avatar_url, n=46):
                 if 0 <= x + dx < n and 0 <= y + dy < n:
                     q.append((x + dx, y + dy))
     keep = [[not ((has_alpha and al[x, y] < 128) or bgmask[y][x]) for x in range(n)] for y in range(n)]
-    # kisinin piksellerinde parlakligi sirasina gore 5 seviyeye esit dagit (yuz detaylari belirginlesir)
     vals = sorted(px[x, y] for y in range(n) for x in range(n) if keep[y][x])
     if not vals:
         return None
     cuts = [vals[min(len(vals) - 1, len(vals) * k // 5)] for k in range(1, 5)]
+
     def lv(v):
         return sum(v >= c for c in cuts)
     return [[lv(px[x, y]) if keep[y][x] else -1 for x in range(n)] for y in range(n)]
@@ -252,43 +451,99 @@ def demo_portrait(n=46):
     return g
 
 
+# ---------------------------------------------------------------- 4D: donen tesserakt
+def tesseract(cx, cy, radius, frames=36, dur=14):
+    """Hiperkupu XW ve YZ duzlemlerinde dondurup 2D'ye izdusurur (SMIL ile canlandirilir)."""
+    verts = list(itertools.product((-1, 1), repeat=4))
+    edges = [(i, j) for i in range(16) for j in range(i + 1, 16)
+             if sum(a != b for a, b in zip(verts[i], verts[j])) == 1]
+    ty, tx = math.radians(32), math.radians(-22)
+
+    def proj(v, th):
+        x, y, z, w = v
+        c, s = math.cos(th), math.sin(th)
+        x, w = x * c - w * s, x * s + w * c
+        y, z = y * c - z * s, y * s + z * c
+        k = 1.8 / (3.2 - w)
+        x, y, z = x * k, y * k, z * k
+        x, z = x * math.cos(ty) + z * math.sin(ty), -x * math.sin(ty) + z * math.cos(ty)
+        y, z = y * math.cos(tx) - z * math.sin(tx), y * math.sin(tx) + z * math.cos(tx)
+        p = 3.5 / (5 - z)
+        return x * p, y * p
+
+    # 90 derece donus hiperkupu kendine esler: son kare ilk kareyle ayni, dongu kesintisiz
+    raw = [[proj(v, math.pi / 2 * f / frames) for v in verts] for f in range(frames + 1)]
+    m = max(math.hypot(x, y) for fr in raw for x, y in fr)
+    pts = [[(cx + x / m * radius, cy + y / m * radius) for x, y in fr] for fr in raw]
+    ds = ["".join(f"M{fr[i][0]:.1f} {fr[i][1]:.1f}L{fr[j][0]:.1f} {fr[j][1]:.1f}" for i, j in edges) for fr in pts]
+    out = [f'<path d="{ds[0]}" fill="none" stroke="url(#tg)" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".9">'
+           f'<animate attributeName="d" values="{";".join(ds)}" dur="{dur}s" repeatCount="indefinite"/></path>']
+    for vi in range(16):
+        xs = ";".join(f"{fr[vi][0]:.1f}" for fr in pts)
+        ys = ";".join(f"{fr[vi][1]:.1f}" for fr in pts)
+        out.append(f'<circle r="2.6" fill="{acc(vi)}" cx="{pts[0][vi][0]:.1f}" cy="{pts[0][vi][1]:.1f}">'
+                   f'<animate attributeName="cx" values="{xs}" dur="{dur}s" repeatCount="indefinite"/>'
+                   f'<animate attributeName="cy" values="{ys}" dur="{dur}s" repeatCount="indefinite"/></circle>')
+    return "".join(out)
+
+
 # ---------------------------------------------------------------- SVG: hero
 def build_hero(portrait):
-    h = 300
+    h = 320
     out = [svg_open(h), panel(W, h)]
+    # portre (golgeli, kare kare acilir)
     n = len(portrait)
     s, gap = 5.0, 0.9
-    px0, py0 = 32, (h - n * (s + gap)) / 2
-    out.append('<g class="glow pulse">')
+    px0, py0 = 36, (h - n * (s + gap)) / 2
+    out.append('<g filter="url(#sh)">')
     for y, row in enumerate(portrait):
         for x, v in enumerate(row):
             if v >= 0:
-                out.append(cell(px0 + x * (s + gap), py0 + y * (s + gap), s, LEVELS[v], 0.15 + (x + y) * 0.012, 1))
+                out.append(f'<rect class="c" x="{px0 + x * (s + gap):.1f}" y="{py0 + y * (s + gap):.1f}" width="{s}" height="{s}" rx="1" '
+                           f'fill="{T["levels"][v]}"{d(0.15 + (x + y) * 0.012)}/>')
     out.append("</g>")
+    # 3D piksel harfler
     word = CONFIG["hero_word"].upper().translate(TR_MAP)
-    bs, bg = 10.5, 2.0
-    tx0, ty0 = 340, 58
-    letter_w = 5 * (bs + bg) + 12
+    bs, bg = 10.0, 2.0
+    tx0, ty0 = 340, 44
+    letter_w = 5 * (bs + bg) + 14
     total = len(word) * letter_w
-    if tx0 + total > W - 20:
-        k = (W - 20 - tx0) / total
+    if tx0 + total > W - 60:
+        k = (W - 60 - tx0) / total
         bs, bg, letter_w = bs * k, bg * k, letter_w * k
-    out.append('<g class="glow">')
+    e = bs * .45
+    dots, cells = [], []
     for li, ch in enumerate(word):
         for gy, line in enumerate(FONT5.get(ch, FONT5[" "])):
             for gx, bit in enumerate(line):
                 x = tx0 + li * letter_w + gx * (bs + bg)
                 y = ty0 + gy * (bs + bg)
                 if bit == "1":
-                    shade = LEVELS[4] if (gx + gy + li) % 5 else LEVELS[3]
-                    out.append(cell(x, y, bs, shade, 0.9 + li * 0.12 + gx * 0.03 + gy * 0.02, 1.5))
+                    cells.append((x + y, x, y, 0.7 + li * 0.11 + gx * 0.025 + gy * 0.03))
                 else:
-                    out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bs:.1f}" height="{bs:.1f}" rx="1.5" fill="{EMPTY}" opacity=".55"/>')
-    out.append("</g>")
-    yb = ty0 + 7 * (bs + bg) + 36
-    out.append(f'<text class="f" x="{tx0}" y="{yb}" font-size="17" font-weight="700" fill="{HOT}"{d(1.9)}>{escape(CONFIG["tagline"])}</text>')
-    out.append(f'<text class="f" x="{tx0}" y="{yb+24}" font-size="11.5" fill="{DIM}"{d(2.1)}>{escape(CONFIG["sub"])}</text>')
-    out.append(f'<text class="f" x="{tx0}" y="{yb+48}" font-size="12" fill="{ACCENT}"{d(2.3)}>@{CONFIG["user"]}  ·  {escape(CONFIG["full_name"])}</text>')
+                    dots.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bs:.1f}" height="{bs:.1f}" rx="2" fill="{T["empty"]}" opacity=".5"/>')
+    out.append("".join(dots))
+    for _, x, y, t in sorted(cells):
+        ext = (f"{x + bs:.1f},{y:.1f} {x + bs + e:.1f},{y + e:.1f} {x + bs + e:.1f},{y + bs + e:.1f} "
+               f"{x + e:.1f},{y + bs + e:.1f} {x:.1f},{y + bs:.1f}")
+        out.append(f'<g class="dr"{d(t)}><polygon points="{ext}" fill="{T["ext"]}"/>'
+                   f'<rect x="{x:.1f}" y="{y:.1f}" width="{bs:.1f}" height="{bs:.1f}" rx="2" fill="url(#tg)"/></g>')
+    # yazilar
+    out.append(f'<text class="f" x="{tx0}" y="170" font-size="22" font-weight="800" fill="url(#tg)"{d(1.6)}>{escape(CONFIG["tagline"])}</text>')
+    out.append(f'<text class="f" x="{tx0}" y="196" font-size="14" fill="{T["dim"]}"{d(1.8)}>{escape(CONFIG["sub"])}</text>')
+    px = tx0
+    for i, ptxt in enumerate(CONFIG["hero_pills"]):
+        p, pw = pill(px, 214, ptxt, i, h=24, fs=11.5)
+        out.append(f'<g class="f"{d(2.0 + i * .1)}>{p}</g>')
+        px += pw + 8
+    out.append(f'<text class="f m" x="{tx0}" y="274" font-size="12.5" fill="{T["blue_t"]}"{d(2.5)}>'
+               f'@{CONFIG["user"]}<tspan fill="{T["dim"]}">  ·  {escape(CONFIG["full_name"])}  </tspan>'
+               f'<tspan class="blink" fill="{T["gold_t"]}">▍</tspan></text>')
+    # donen 4D kup
+    out.append(f'<g class="f"{d(1.2)}>{tesseract(772, 258, 50)}</g>')
+    # yuzen kupler
+    for i, (cx, cy, r) in enumerate(((826, 34, 9), (700, 296, 7), (318, 296, 6))):
+        out.append(f'<g class="f"{d(2 + i * .2)}><g class="bob" style="animation-delay:-{i * 1.1:.1f}s">{iso_cube(cx, cy, r, acc(i))}</g></g>')
     out.append("</svg>")
     return "".join(out)
 
@@ -296,57 +551,144 @@ def build_hero(portrait):
 # ---------------------------------------------------------------- SVG: about (git log)
 def build_about():
     lines = CONFIG["about"]
-    h = 70 + len(lines) * 30
-    out = [svg_open(h), panel(W, h), label(28, 36, "hakkımda", "git log --graph --oneline")]
-    x0, y0 = 40, 70
+    h = 76 + len(lines) * 32
+    out = [svg_open(h), panel(W, h), label(28, 40, "hakkımda", "git log --graph --oneline")]
+    x0, y0 = 42, 76
+    out.append(f'<rect class="gv" x="{x0 - 1.5}" y="{y0}" width="3" height="{(len(lines) - 1) * 32}" rx="1.5" fill="url(#bdv)"{d(.3)}/>')
     for i, text in enumerate(lines):
-        y = y0 + i * 30
-        t = 0.3 + i * 0.22
-        if i < len(lines) - 1:
-            out.append(f'<rect class="f" x="{x0+3}" y="{y+5}" width="3" height="22" fill="{LEVELS[1]}"{d(t)}/>')
-        out.append(f'<rect class="c glow" x="{x0-1}" y="{y-8}" width="11" height="11" rx="2" fill="{HOT if i == 0 else LEVELS[3]}"{d(t)}/>')
+        y = y0 + i * 32
+        t = 0.4 + i * 0.2
+        a = T["gold"] if i == 0 else acc(i + 1)
+        if i == 0:
+            out.append(f'<circle cx="{x0}" cy="{y}" r="7" fill="none" stroke="{a}" stroke-width="2">'
+                       '<animate attributeName="r" values="7;15" dur="2s" repeatCount="indefinite"/>'
+                       '<animate attributeName="stroke-opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></circle>')
+        out.append(f'<circle class="c" cx="{x0}" cy="{y}" r="7" fill="{a if i == 0 else T["tile"]}" stroke="{a}" stroke-width="2.5"{d(t)}/>')
         h7 = hashlib.sha1(text.encode()).hexdigest()[:7]
-        head = f'<tspan fill="{ACCENT}" font-weight="700">(HEAD → main) </tspan>' if i == 0 else ""
-        out.append(f'<text class="f" x="{x0+24}" y="{y+2}" font-size="13" fill="{TEXT}"{d(t+.05)}>'
-                   f'<tspan fill="{DIM}">{h7}</tspan>  {head}{escape(text)}</text>')
+        xt = x0 + 24
+        g = [f'<g class="f"{d(t + .05)}><text class="m" x="{xt}" y="{y + 4.5}" font-size="12" fill="{T["dim"]}">{h7}</text>']
+        xt += 70
+        if i == 0:
+            p, pw = pill(xt, y - 10, "HEAD → main", 2, h=20, fs=10.5)
+            g.append(p)
+            xt += pw + 10
+        g.append(f'<text x="{xt:.0f}" y="{y + 5}" font-size="14" fill="{T["text"]}">{escape(text)}</text></g>')
+        out.append("".join(g))
     out.append("</svg>")
     return "".join(out)
 
 
 # ---------------------------------------------------------------- SVG: stack
+_ICONS = {}
+
+
 def icon_data(key):
     """Ikonu data URI olarak gom (README'deki SVG icinden dis baglanti yuklenmez)."""
+    if key in _ICONS:
+        return _ICONS[key]
+    uri = None
     try:
         if key.startswith("@"):
             raw = (ROOT / "assets" / "icons" / f"{key[1:]}.svg").read_bytes()
         else:
             raw = http_get(f"https://skillicons.dev/icons?i={key}")
             if not raw.lstrip().startswith(b"<svg"):
-                return None
-        return "data:image/svg+xml;base64," + base64.b64encode(raw).decode()
+                raw = None
+        if raw:
+            uri = "data:image/svg+xml;base64," + base64.b64encode(raw).decode()
     except Exception:
-        return None
+        pass
+    _ICONS[key] = uri
+    return uri
 
 
 def build_stack():
     items = CONFIG["stack"]
     cols = 8
     rows = math.ceil(len(items) / cols)
-    cw, ch = 100, 80
-    h = 66 + rows * ch + 6
-    out = [svg_open(h), panel(W, h), label(28, 36, "teknolojiler", f"ls ~/teknolojiler | wc -l   {len(items)}")]
-    x0, y0 = 30, 58
+    cw, ch = 100, 90
+    h = 76 + rows * ch + 4
+    out = [svg_open(h), panel(W, h), label(28, 40, "teknolojiler", f"ls ~/teknolojiler | wc -l   {len(items)}")]
+    x0, y0 = 30, 68
     for i, (key, name) in enumerate(items):
         r, c = divmod(i, cols)
         x, y = x0 + c * cw, y0 + r * ch
         t = 0.3 + i * 0.05
-        out.append(f'<rect class="c" x="{x+28}" y="{y}" width="44" height="44" rx="9" fill="#14263c" stroke="{LEVELS[2]}" stroke-width="1"{d(t)}/>')
+        a = acc(c + r)
+        tile = (f'<rect x="{x + 25}" y="{y + 6}" width="50" height="50" rx="12" fill="{shade(a, -.25)}" fill-opacity=".55"/>'
+                f'<rect x="{x + 25}" y="{y}" width="50" height="50" rx="12" fill="{T["tile"]}" stroke="{a}" stroke-width="1.4"/>'
+                f'<rect x="{x + 31}" y="{y + 3}" width="38" height="3" rx="1.5" fill="{a}" opacity=".5"/>')
         uri = icon_data(key)
         if uri:
-            out.append(f'<image class="f" href="{uri}" x="{x+33}" y="{y+5}" width="34" height="34"{d(t+.1)}/>')
+            tile += f'<image href="{uri}" x="{x + 33}" y="{y + 8}" width="34" height="34"/>'
         else:
-            out.append(f'<text class="f glow" x="{x+50}" y="{y+27}" text-anchor="middle" font-size="12" font-weight="700" fill="{HOT}"{d(t+.1)}>{escape(name[:3])}</text>')
-        out.append(f'<text class="f" x="{x+50}" y="{y+62}" text-anchor="middle" font-size="10.5" fill="{DIM}"{d(t+.15)}>{escape(name)}</text>')
+            tile += f'<text x="{x + 50}" y="{y + 30}" text-anchor="middle" font-size="12" font-weight="700" fill="{acc_t(c + r)}">{escape(name[:3])}</text>'
+        # dalga gibi yukari asagi suzulme
+        out.append(f'<g class="c"{d(t)}><g class="bob" style="animation-delay:-{(c * .35 + r * .2):.2f}s">{tile}</g></g>')
+        out.append(f'<text class="f" x="{x + 50}" y="{y + 76}" text-anchor="middle" font-size="11.5" font-weight="600" fill="{T["dim"]}"{d(t + .15)}>{escape(name)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- SVG: 3D katki sehri
+def build_skyline(days):
+    h = 400
+    st = contrib_stats(days)
+    out = [svg_open(h), panel(W, h), label(28, 40, "katkılar", "git log --since='1 yıl' --3d")]
+    weeks = max(x["week"] for x in days) + 1
+    ux, uy, vx, vy = 13.2 * 53 / max(weeks, 53), 3.4, -9.5, 6.8
+    ox, oy = 112, 134
+
+    def P(w, dd, z=0.0):
+        return ox + w * ux + dd * vx, oy + w * uy + dd * vy - z
+
+    def poly(pts, fill, extra=""):
+        return f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="{fill}"{extra}/>'
+
+    # zemin plakasi
+    a0, a1, b0, b1, th = -.5, weeks + .5, -.5, 7.5, 9
+    plate = T["plate"]
+    out.append(f'<g class="f"{d(.1)}>')
+    out.append(poly([P(a0, b1), P(a1, b1), P(a1, b1, -th), P(a0, b1, -th)], shade(T["purple"], -.1), ' opacity=".55"'))
+    out.append(poly([P(a1, b0), P(a1, b1), P(a1, b1, -th), P(a1, b0, -th)], shade(T["blue"], -.2), ' opacity=".6"'))
+    out.append(poly([P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)], plate, ' stroke="url(#bd)" stroke-opacity=".5"'))
+    out.append("</g>")
+    cmax = max([x["count"] for x in days] + [1])
+    g = .12
+    for x in sorted(days, key=lambda q: (q["week"] + q["dow"], q["week"])):
+        w, dd, c, lv = x["week"], x["dow"], x["count"], x["level"]
+        if c > 0 and lv == 0:
+            lv = 1
+        A, B, C, D = P(w + g, dd + g), P(w + 1 - g, dd + g), P(w + 1 - g, dd + 1 - g), P(w + g, dd + 1 - g)
+        t = 0.4 + w * 0.025 + dd * 0.04
+        if lv == 0:
+            out.append(f'<g class="f"{d(t)}>{poly([A, B, C, D], T["sky0"])}</g>')
+            continue
+        z = 6 + 44 * math.log1p(c) / math.log1p(cmax)
+        col = T["sky"][lv - 1]
+        up = lambda p: (p[0], p[1] - z)  # noqa: E731
+        top = poly([up(A), up(B), up(C), up(D)], shade(col, .25), ' class="pulse"' if lv == 4 else "")
+        front = poly([up(D), up(C), C, D], col)
+        right = poly([up(B), up(C), C, B], shade(col, -.28))
+        out.append(f'<g class="r"{d(t)}>{front}{right}{top}</g>')
+    # istatistik kartlari
+    chips = [(f"{st['total']}", "toplam katkı · son 1 yıl", 0),
+             (f"{st['current']} gün", "güncel seri", 1),
+             (f"{st['longest']} gün", "en uzun seri", 2),
+             (f"{st['best']}", f"en yoğun gün · {st['best_day']}", 0)]
+    for i, (num, lab, ai) in enumerate(chips):
+        cx_, cy_ = 482 + (i % 2) * 182, 62 + (i // 2) * 56
+        out.append(f'<g class="c"{d(1.4 + i * .12)}>'
+                   f'<rect x="{cx_}" y="{cy_}" width="170" height="48" rx="12" fill="{T["tile"]}" fill-opacity=".72" stroke="{acc(ai)}" stroke-opacity=".5"/>'
+                   f'<rect x="{cx_ + 10}" y="{cy_ + 12}" width="4" height="24" rx="2" fill="{acc(ai)}"/>'
+                   f'<text x="{cx_ + 24}" y="{cy_ + 24}" font-size="18" font-weight="800" fill="{acc_t(ai)}">{escape(num)}</text>'
+                   f'<text x="{cx_ + 24}" y="{cy_ + 39}" font-size="10.5" fill="{T["dim"]}">{escape(lab)}</text></g>')
+    # lejant
+    ly = h - 30
+    out.append(f'<g class="f"{d(1.8)}><text x="36" y="{ly + 4}" font-size="11" fill="{T["dim"]}">az</text>')
+    for i, col in enumerate([T["sky0"]] + T["sky"]):
+        out.append(iso_cube(66 + i * 20, ly, 7, col))
+    out.append(f'<text x="{66 + 5 * 20}" y="{ly + 4}" font-size="11" fill="{T["dim"]}">çok</text></g>')
     out.append("</svg>")
     return "".join(out)
 
@@ -365,76 +707,107 @@ def wrap(text, n):
     return lines
 
 
-def card_height(p):
-    return 80 + 17 * len(wrap(p["desc"], 54)) + 20 * len(tag_rows(p["tags"]))
+DESC_WRAP = 58
+TAG_FS = 10.5
 
 
 def tag_rows(tags, cw=420):
-    rows, x, row = [], 18, []
+    rows, x, row = [], 20, []
     for tag in tags:
-        w = len(tag) * 6.6 + 22
-        if row and x + w > cw - 14:
+        w = len(tag) * TAG_FS * .6 + 20
+        if row and x + w > cw - 20:
             rows.append(row)
-            row, x = [], 18
+            row, x = [], 20
         row.append((x, tag))
-        x += w
+        x += w + 6
     if row:
         rows.append(row)
     return rows
 
 
-def build_card(p, idx, h):
+def card_height(p):
+    return 92 + 18 * len(wrap(p["desc"], DESC_WRAP)) + 28 * len(tag_rows(p["tags"]))
+
+
+def build_card(p, idx, col, h):
     cw = 420
     out = [svg_open(h, cw), panel(cw, h)]
-    t = 0.2 + idx * 0.15
-    out.append(f'<rect class="c glow" x="18" y="20" width="11" height="11" rx="2" fill="{ACCENT}"{d(t)}/>')
-    out.append(f'<text class="f" x="38" y="30" font-size="14" font-weight="700" fill="{HOT}"{d(t)}>{escape(p["title"])}</text>')
-    out.append(f'<text class="f" x="{cw-18}" y="30" text-anchor="end" font-size="10" fill="{DIM}"{d(t)}>herkese açık</text>')
-    lines = wrap(p["desc"], 54)
+    a = acc(idx)
+    t = 0.2 + col * 0.15
+    out.append(f'<g clip-path="url(#clip)"><rect class="g" x="0" y="0" width="{cw}" height="4" fill="url(#bd)"{d(t)}/></g>')
+    out.append(f'<g class="c"{d(t)}><g class="bob" style="animation-delay:-{idx * .6:.1f}s">{iso_cube(32, 34, 11, a)}</g></g>')
+    out.append(f'<text class="f" x="54" y="40" font-size="16" font-weight="800" fill="{T["text"]}"{d(t)}>{escape(p["title"])}</text>')
+    out.append(f'<text class="f m" x="{cw - 20}" y="40" text-anchor="end" font-size="11" fill="{acc_t(idx)}"{d(t)}>repo ↗</text>')
+    lines = wrap(p["desc"], DESC_WRAP)
     for i, ln in enumerate(lines):
-        out.append(f'<text class="f" x="18" y="{58+i*17}" font-size="11.5" fill="{TEXT}"{d(t+.1+i*.05)}>{escape(ln)}</text>')
-    ty = 58 + len(lines) * 17 + 18
+        out.append(f'<text class="f" x="20" y="{70 + i * 18}" font-size="12.5" fill="{T["text"]}" fill-opacity=".85"{d(t + .1 + i * .05)}>{escape(ln)}</text>')
+    ty = 70 + len(lines) * 18 + 10
     j = 0
     for r, row in enumerate(tag_rows(p["tags"])):
         for x, tag in row:
-            y = ty + r * 20
-            out.append(f'<g class="f"{d(t+.3+j*.05)}><rect x="{x}" y="{y-8}" width="8" height="8" rx="1.5" fill="{LEVELS[3 - j % 3]}"/>'
-                       f'<text x="{x+13}" y="{y}" font-size="10.5" fill="{DIM}">{escape(tag)}</text></g>')
+            pp, _ = pill(x, ty + r * 28, tag, j, h=22, fs=TAG_FS)
+            out.append(f'<g class="f"{d(t + .3 + j * .05)}>{pp}</g>')
             j += 1
     out.append("</svg>")
     return "".join(out)
 
 
-# ---------------------------------------------------------------- SVG: bolum basliklari
+# ---------------------------------------------------------------- SVG: bolum basligi ve alt bilgi
 def build_title(title, cmd):
-    h = 52
-    out = [svg_open(h), label(28, 32, title, cmd), "</svg>"]
+    h = 64
+    return "".join([svg_open(h), label(30, 34, title, cmd, size=20),
+                    f'<rect class="g" x="30" y="50" width="260" height="3" rx="1.5" fill="url(#bd)"{d(.3)}/>', "</svg>"])
+
+
+def build_footer():
+    h = 150
+    half = W // 2
+    stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in
+                    ((0, T["blue"]), (.25, T["purple"]), (.5, T["gold"]), (.75, T["purple"]), (1, T["blue"])))
+    out = [svg_open(h), f'<defs><linearGradient id="wv" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{half}" y2="0" '
+           f'spreadMethod="repeat">{stops}</linearGradient></defs><g clip-path="url(#clip)">']
+    for cls, base, amp, ph, op in (("w1", 90, 10, 0, .22), ("w2", 104, 12, 1.6, .35), ("w3", 120, 8, 3.1, .6)):
+        pts = [f"{x},{base + amp * math.sin(2 * math.pi * x / half + ph):.1f}" for x in range(0, W + half + 1, 10)]
+        out.append(f'<path class="{cls}" d="M{" L".join(pts)} L{W + half},{h} L0,{h} Z" fill="url(#wv)" fill-opacity="{op}"/>')
+    out.append("</g>")
+    out.append(f'<text class="f" x="{W / 2}" y="42" text-anchor="middle" font-size="20" font-weight="800" fill="url(#tg)">okuduğun için teşekkürler</text>')
+    out.append(f'<text class="f m" x="{W / 2}" y="66" text-anchor="middle" font-size="12" fill="{T["dim"]}"{d(.3)}>'
+               f'$ echo "iyi kodlamalar"<tspan class="blink" fill="{T["gold_t"]}"> ▍</tspan></text>')
+    out.append("</svg>")
     return "".join(out)
 
 
 # ---------------------------------------------------------------- main
 def main():
+    global T
     portrait = load_portrait(f"https://github.com/{CONFIG['user']}.png?size=256") or demo_portrait()
-    OUT.mkdir(parents=True, exist_ok=True)
-    files = {
-        "hero.svg": build_hero(portrait),
-        "about.svg": build_about(),
-        "stack.svg": build_stack(),
-        "title-streak.svg": build_title("katkılar", "git log --since='1 yıl'"),
-        "title-projects.svg": build_title("projeler", "gh repo list --pinned"),
-    }
+    days = fetch_contrib(CONFIG["user"])
     projects = CONFIG["projects"]
-    for i in range(0, len(projects), 2):  # yan yana kartlar ayni yukseklikte
-        pair = projects[i:i + 2]
-        h = max(card_height(p) for p in pair)
-        for k, p in enumerate(pair):
-            files[f"project-{i+k+1}.svg"] = build_card(p, k, h)
-    for name in list(OUT.glob("*.svg")):
-        if name.name not in files:
-            name.unlink()  # eski/kullanilmayan SVG'leri temizle
-    for name, svg in files.items():
-        (OUT / name).write_text(svg, encoding="utf-8")
-        print(f"{name:20} {len(svg)/1024:6.1f} KB")
+    for name, theme in THEMES.items():
+        T = theme
+        out_dir = OUT / name
+        out_dir.mkdir(parents=True, exist_ok=True)
+        files = {
+            "hero.svg": build_hero(portrait),
+            "about.svg": build_about(),
+            "stack.svg": build_stack(),
+            "skyline.svg": build_skyline(days),
+            "title-projects.svg": build_title("projeler", "gh repo list --pinned"),
+            "footer.svg": build_footer(),
+        }
+        for i in range(0, len(projects), 2):  # yan yana kartlar ayni yukseklikte
+            pair = projects[i:i + 2]
+            hh = max(card_height(p) for p in pair)
+            for k, p in enumerate(pair):
+                files[f"project-{i + k + 1}.svg"] = build_card(p, i + k, k, hh)
+        for f in out_dir.glob("*.svg"):
+            if f.name not in files:
+                f.unlink()  # eski/kullanilmayan SVG'leri temizle
+        for fname, svg in files.items():
+            (out_dir / fname).write_text(svg, encoding="utf-8")
+            print(f"{name}/{fname:20} {len(svg) / 1024:6.1f} KB")
+    for f in OUT.glob("*.svg"):
+        f.unlink()  # eski tek temali surum
 
 
 if __name__ == "__main__":
