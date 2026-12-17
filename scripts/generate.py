@@ -48,35 +48,32 @@ CONFIG = {
         "temiz, sürdürülebilir ve ölçeklenebilir backend sistemleri kuruyor",
         "init: Bilgisayar Mühendisliği 2. sınıf öğrencisi, backend & veritabanı odaklı",
     ],
-    # ayni aileden olanlar yan yana; her satir bir grup (8 sutun)
+    # ayni aileden olanlar yan yana; her satir bir grup
     "stack": [
-        # backend
-        ("@cs", "C#"), ("@dotnet", ".NET"), ("@mvc", "ASP.NET MVC"), ("@webapi", "Web API"),
-        ("@jwt", "JWT"), ("@mssql", "MSSQL"), ("@mysql", "MySQL"), ("@postman", "Postman"),
-        # diller, mobil, yapay zeka
-        ("@c", "C"), ("@cpp", "C++"), ("@py", "Python"), ("@yolo", "YOLO"),
-        ("@qiskit", "Qiskit"), ("@dart", "Dart"), ("@flutter", "Flutter"), ("@git", "Git"),
-        # web arayuz
-        ("@js", "JavaScript"), ("@ts", "TypeScript"), ("@react", "React"), ("@jquery", "jQuery"),
-        ("@html", "HTML5"), ("@css", "CSS3"), ("@bootstrap", "Bootstrap"), ("@toastr", "Toastr"),
+        [("@cs", "C#"), ("@dotnet", ".NET"), ("@mvc", "ASP.NET MVC"), ("@webapi", "Web API"), ("@jwt", "JWT"),
+         ("@mssql", "MSSQL"), ("@mysql", "MySQL"), ("@postgresql", "PostgreSQL"), ("@postman", "Postman")],
+        [("@c", "C"), ("@cpp", "C++"), ("@py", "Python"), ("@yolo", "YOLO"), ("@qiskit", "Qiskit"),
+         ("@dart", "Dart"), ("@flutter", "Flutter"), ("@git", "Git")],
+        [("@js", "JavaScript"), ("@ts", "TypeScript"), ("@react", "React"), ("@jquery", "jQuery"),
+         ("@html", "HTML5"), ("@css", "CSS3"), ("@bootstrap", "Bootstrap"), ("@toastr", "Toastr")],
     ],
     "projects": [
-        {"name": "ElektronikSatis", "title": "Voltix — Elektronik Satış",
+        {"name": "ElektronikSatis", "icon": "cart", "title": "Voltix — Elektronik Satış",
          "desc": "Katmanlı mimari ve SOLID prensipleriyle geliştirilmiş e-ticaret uygulaması: mağaza vitrini, JWT ile korunan yönetim paneli ve REST API.",
          "tags": ["C#", "ASP.NET Core MVC", "Web API", "JWT", "MSSQL", "Toastr"]},
-        {"name": "SuStokTakip", "title": "Su Stok Takip",
+        {"name": "SuStokTakip", "icon": "drop", "title": "Su Stok Takip",
          "desc": "C# ASP.NET MVC ve MSSQL ile geliştirilmiş su tüketimi takip web uygulaması.",
          "tags": ["C#", "ASP.NET MVC", "MSSQL", "Toastr"]},
-        {"name": "ManavSepeti", "title": "Manav Sepeti",
+        {"name": "ManavSepeti", "icon": "apple", "title": "Manav Sepeti",
          "desc": "Temel ve ileri seviye JavaScript konularını içeren uygulamalı proje derlemesi.",
          "tags": ["JavaScript", "HTML5", "CSS3", "Toastr"]},
-        {"name": "KuantumProgramlama", "title": "Kuantum Programlama",
+        {"name": "KuantumProgramlama", "icon": "atom", "title": "Kuantum Programlama",
          "desc": "Python ve Qiskit ile kuantum hesaplama: tek/çok kübitli kapılar ve Deutsch-Jozsa, Bernstein-Vazirani, Simon, Grover, QFT, QPE, Shor algoritmaları.",
          "tags": ["Python", "Qiskit"]},
-        {"name": "CocGanimetBotu", "title": "CocGanimetBotu",
+        {"name": "CocGanimetBotu", "icon": "bot", "title": "CocGanimetBotu",
          "desc": "Clash of Clans için görüntü işlemeye dayalı otonom ganimet botu: ekran tanıma, OCR ile ganimet okuma, durum makinesiyle rakip arama → saldırı → köye dönüş döngüsü. 400+ canlı saldırı, saatte ~50M altın+iksir.",
          "tags": ["Python", "OpenCV", "NumPy", "ADB", "Pydantic", "Pytest"]},
-        {"name": "Otomasyon", "title": "Otomasyon — OtonomSistem",
+        {"name": "Otomasyon", "icon": "flow", "title": "Otomasyon — OtonomSistem",
          "desc": "Local-first ve zero-trust ilkeli, sürükle-bırak iş akışı otomasyon motoru: zamanlayıcı, webhook, şifreli kasa, yalıtılmış kod ortamı, yapay zekâ ajanları (Ollama/LLM), PDF ve görsel anlama.",
          "tags": ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "Redis", "Docker", "Ollama"]},
     ],
@@ -85,30 +82,30 @@ CONFIG = {
 # ---------------------------------------------------------------- temalar
 THEMES = {
     "light": {
-        "bg1": "#f3f7ff", "bg2": "#f5f0ff", "bg3": "#fff8e6",
+        "bg1": "#f2f7ff", "bg2": "#eaf2ff", "bg3": "#f6faff",
         "text": "#16213e", "dim": "#5e6b8a",
-        "blue": "#2f6bff", "sky": "#5aa9ff", "purple": "#8b7cf6", "gold": "#f2c14e",
-        "blue_t": "#1f4fd1", "purple_t": "#5b4bd6", "gold_t": "#a86a00",
+        "blue": "#2f6bff", "sky": "#4aa3ff", "purple": "#4aa3ff", "gold": "#8cc8ff",
+        "blue_t": "#1f4fd1", "purple_t": "#1f5fd1", "gold_t": "#2a62c9",
         "tile": "#ffffff", "empty": "#dfe6f5", "ext": "#1c3aa8",
         "face1": "#ffffff", "face2": "#e9f0ff", "side": .45, "gloss": .55,
-        "blob": .26, "edge": .5, "shadow": "#3b2fa0", "shadow_op": .22,
+        "blob": .26, "edge": .5, "shadow": "#1d3b9a", "shadow_op": .22,
         # portre: golge -> isik
         "levels": ["#14246b", "#1f45c4", "#2f6bff", "#6f9bff", "#b9cdff"],
         # katki sehri: bos, 1..4
-        "sky0": "#e3e9f6", "bars": ["#b4cdff", "#79a3ff", "#3f78ff", "#7b6cf0"],
-        "plate": "#eef1fb",
+        "sky0": "#dbe5f8", "bars": ["#a3c2ff", "#5e92ff", "#2f6bff", "#1238a8"],
+        "plate": "#f7faff", "stroke": "#0b2a7a",
     },
     "dark": {
-        "bg1": "#0f1a3d", "bg2": "#1b1546", "bg3": "#2a1f3d",
+        "bg1": "#0e1b40", "bg2": "#0c2150", "bg3": "#10284f",
         "text": "#e8edff", "dim": "#9aa6cf",
-        "blue": "#4f86ff", "sky": "#7cc0ff", "purple": "#9a8cff", "gold": "#f2c14e",
-        "blue_t": "#8fb2ff", "purple_t": "#b9adff", "gold_t": "#ffd36b",
+        "blue": "#4f86ff", "sky": "#6cc0ff", "purple": "#6cc0ff", "gold": "#a8d4ff",
+        "blue_t": "#8fb2ff", "purple_t": "#9fd2ff", "gold_t": "#b5dcff",
         "tile": "#1a2552", "empty": "#25305e", "ext": "#1a2c86",
         "face1": "#26346e", "face2": "#18224d", "side": .6, "gloss": .07,
         "blob": .36, "edge": .55, "shadow": "#000020", "shadow_op": .45,
         "levels": ["#1c2c78", "#2f5fe0", "#4f86ff", "#8fb0ff", "#d6e2ff"],
-        "sky0": "#26315f", "bars": ["#2f4fb0", "#3f6fe8", "#5f8fff", "#9a8cff"],
-        "plate": "#1a2350",
+        "sky0": "#22305f", "bars": ["#2d55c8", "#4a80ff", "#7fa9ff", "#c2d8ff"],
+        "plate": "#16224f", "stroke": "#050d2e",
     },
 }
 T = THEMES["light"]  # main() temayi degistirir
@@ -229,11 +226,38 @@ def iso_cube(cx, cy, r, color):
             f'<polygon points="{right}" fill="{shade(color, -.3)}"/>')
 
 
-def label(x, y, title, delay=0.0, size=17):
-    """Kup ikonlu, akan gradyanli bolum basligi."""
+ICONS = {
+    "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+    "code": '<path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/>',
+    "chart": '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>',
+    "folder": '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    "cart": '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 11.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/>',
+    "drop": '<path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+    "apple": '<path d="M12 7.5c-1.6-1.3-5.2-1.6-6.6 1.4S5 17 8 20c1.2 1.2 2.5 1 4 .3 1.5.7 2.8.9 4-.3 3-3 3.6-8.1 2.6-11.1S13.6 6.2 12 7.5z"/><path d="M12 7.5c0-2 1-3.6 3-4.5"/>',
+    "atom": '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+    "bot": '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.5M2 13v3M22 13v3"/><circle cx="12" cy="3.5" r="1"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/>',
+    "flow": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/>',
+    "db": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+}
+
+
+def icon(name, cx, cy, size, color=None, halo=True):
+    """24x24 cizgi ikonu (cx, cy) merkezli cizer; arkasinda yumusak mavi hale."""
+    color = color or T["blue"]
+    k = size / 24
+    out = []
+    if halo:
+        out.append(f'<circle cx="{cx}" cy="{cy}" r="{size * .78:.1f}" fill="{color}" fill-opacity=".12"/>')
+    out.append(f'<g transform="translate({cx - size / 2:.1f} {cy - size / 2:.1f}) scale({k:.3f})" fill="none" stroke="{color}" '
+               f'stroke-width="{2 / max(k, .6):.2f}" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</g>')
+    return "".join(out)
+
+
+def label(x, y, title, ic="code", delay=0.0, size=17):
+    """Ikonlu, akan gradyanli bolum basligi."""
     return (f'<g class="f"{d(delay)}>'
-            f'<g class="bob">{iso_cube(x + 8, y - 7, 8, T["blue"])}</g>'
-            f'<text x="{x + 24}" y="{y}" font-size="{size}" font-weight="800" fill="url(#tg)">{escape(title)}</text></g>')
+            f'<g class="bob">{icon(ic, x + 9, y - 6, 17)}</g>'
+            f'<text x="{x + 28}" y="{y}" font-size="{size}" font-weight="800" fill="url(#tg)">{escape(title)}</text></g>')
 
 
 def pill(x, y, text, i, h=22, fs=11):
@@ -538,8 +562,8 @@ def build_hero(portrait):
     # donen 4D kup
     out.append(f'<g class="f"{d(1.2)}>{tesseract(772, 258, 50)}</g>')
     # yuzen kupler
-    for i, (cx, cy, r, col) in enumerate(((826, 34, 9, T["blue"]), (700, 296, 7, T["purple"]), (318, 296, 6, T["gold"]))):
-        out.append(f'<g class="f"{d(2 + i * .2)}><g class="bob" style="animation-delay:-{i * 1.1:.1f}s">{iso_cube(cx, cy, r, col)}</g></g>')
+    for i, (ic, cx, cy, sz) in enumerate((("db", 820, 40, 18), ("code", 690, 292, 16), ("atom", 316, 292, 15))):
+        out.append(f'<g class="f"{d(2 + i * .2)}><g class="bob" style="animation-delay:-{i * 1.1:.1f}s">{icon(ic, cx, cy, sz)}</g></g>')
     out.append("</svg>")
     return "".join(out)
 
@@ -548,7 +572,7 @@ def build_hero(portrait):
 def build_about():
     lines = CONFIG["about"]
     h = 76 + len(lines) * 32
-    out = [svg_open(h), panel(W, h), label(28, 40, "hakkımda")]
+    out = [svg_open(h), panel(W, h), label(28, 40, "hakkımda", "user")]
     x0, y0 = 42, 76
     out.append(f'<rect class="gv" x="{x0 - 1.5}" y="{y0}" width="3" height="{(len(lines) - 1) * 32}" rx="1.5" fill="url(#bdv)"{d(.3)}/>')
     for i, text in enumerate(lines):
@@ -603,17 +627,15 @@ def block3d(x, y, size, depth, inner):
 
 
 def build_stack():
-    items = CONFIG["stack"]
-    cols = 8
-    rows = math.ceil(len(items) / cols)
-    cw, ch = 100, 106
-    S, depth = 54, 9
-    h = 72 + rows * ch + 4
-    out = [svg_open(h), panel(W, h), label(28, 40, "teknolojiler")]
-    x0, y0 = 30, 66
-    for i, (key, name) in enumerate(items):
-        r, c = divmod(i, cols)
-        x, y = x0 + c * cw, y0 + r * ch
+    groups = CONFIG["stack"]
+    cw, ch = 92, 106
+    S, depth = 52, 9
+    h = 72 + len(groups) * ch + 4
+    out = [svg_open(h), panel(W, h), label(28, 40, "teknolojiler", "code")]
+    y0 = 66
+    cells = [(r, c, len(row), item) for r, row in enumerate(groups) for c, item in enumerate(row)]
+    for i, (r, c, n, (key, name)) in enumerate(cells):
+        x, y = (W - n * cw) / 2 + c * cw, y0 + r * ch
         bx = x + (cw - S) / 2 - 3
         t = 0.3 + i * 0.05
         delay = c * .35 + r * .2
@@ -639,11 +661,11 @@ def build_skyline(days):
     st = contrib_stats(days)
     weeks = max(x["week"] for x in days) + 1
     # hafif egim: 3D hissi kalsin ama tarih eksenleri rahat okunsun
-    ux, uy, vx, vy = 13.0 * 53 / max(weeks, 53), 0.7, -4.0, 9.5
-    ox, oy = 100, 176
+    ux, uy, vx, vy = 13.0 * 53 / max(weeks, 53), 0.7, -3.0, 12.0
+    ox, oy = 96, 158
     th = 9
     h = round(oy + weeks * uy + 7.5 * vy + th + 34)
-    out = [svg_open(h), panel(W, h), label(28, 40, "katkılar")]
+    out = [svg_open(h), panel(W, h), label(28, 40, "katkılar", "chart")]
 
     def P(w, dd, z=0.0):
         return ox + w * ux + dd * vx, oy + w * uy + dd * vy - z
@@ -683,14 +705,15 @@ def build_skyline(days):
         A, B, C, D = P(w + g, dd + g), P(w + 1 - g, dd + g), P(w + 1 - g, dd + 1 - g), P(w + g, dd + 1 - g)
         t = 0.4 + w * 0.025 + dd * 0.04
         if lv == 0:
-            out.append(f'<g class="f"{d(t)}>{poly([A, B, C, D], T["sky0"])}</g>')
+            out.append(f'<g class="f"{d(t)}>{poly([A, B, C, D], T["sky0"], f' stroke="{T["stroke"]}" stroke-opacity=".08" stroke-width=".6"')}</g>')
             continue
-        z = 6 + 44 * math.log1p(c) / math.log1p(cmax)
+        z = 5 + 25 * math.log1p(c) / math.log1p(cmax)
         col = T["bars"][lv - 1]
         up = lambda p: (p[0], p[1] - z)  # noqa: E731
-        top = poly([up(A), up(B), up(C), up(D)], shade(col, .3), ' class="pulse"' if lv == 4 else "")
-        front = poly([up(D), up(C), C, D], col)
-        right = poly([up(B), up(C), C, B], shade(col, -.3))
+        edge = f' stroke="{T["stroke"]}" stroke-opacity=".35" stroke-width=".6" stroke-linejoin="round"'
+        top = poly([up(A), up(B), up(C), up(D)], shade(col, .22), edge)
+        front = poly([up(D), up(C), C, D], col, edge)
+        right = poly([up(B), up(C), C, B], shade(col, -.32), edge)
         out.append(f'<g class="r"{d(t)}>{front}{right}{top}</g>')
     out.extend(lab)
     # istatistik kartlari (tek sira)
@@ -757,7 +780,7 @@ def build_card(p, idx, col, h):
     a = acc(idx)
     t = 0.2 + col * 0.15
     out.append(f'<g clip-path="url(#clip)"><rect class="g" x="0" y="0" width="{cw}" height="4" fill="url(#bd)"{d(t)}/></g>')
-    out.append(f'<g class="c"{d(t)}><g class="bob" style="animation-delay:-{idx * .6:.1f}s">{iso_cube(32, 34, 11, a)}</g></g>')
+    out.append(f'<g class="c"{d(t)}><g class="bob" style="animation-delay:-{idx * .6:.1f}s">{icon(p.get("icon", "folder"), 31, 34, 20, halo=True)}</g></g>')
     out.append(f'<text class="f" x="54" y="40" font-size="16" font-weight="800" fill="{T["text"]}"{d(t)}>{escape(p["title"])}</text>')
     out.append(f'<text class="f m" x="{cw - 20}" y="40" text-anchor="end" font-size="11" fill="{acc_t(idx)}"{d(t)}>repo ↗</text>')
     lines = wrap(p["desc"], DESC_WRAP)
@@ -777,7 +800,7 @@ def build_card(p, idx, col, h):
 # ---------------------------------------------------------------- SVG: bolum basligi
 def build_title(title):
     h = 64
-    return "".join([svg_open(h), label(30, 34, title, size=20),
+    return "".join([svg_open(h), label(30, 34, title, "folder", size=20),
                     f'<rect class="g" x="30" y="50" width="260" height="3" rx="1.5" fill="url(#bd)"{d(.3)}/>', "</svg>"])
 
 

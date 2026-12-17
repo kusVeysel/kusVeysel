@@ -19,7 +19,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/px/dark/stack.svg" />
-    <img src="assets/px/light/stack.svg" width="100%" alt="Teknolojiler: C#, .NET, ASP.NET MVC, Web API, JWT, MSSQL, MySQL, Postman, C, C++, Python, YOLO, Qiskit, Dart, Flutter, Git, JavaScript, TypeScript, React, jQuery, HTML5, CSS3, Bootstrap, Toastr" />
+    <img src="assets/px/light/stack.svg" width="100%" alt="Teknolojiler: C#, .NET, ASP.NET MVC, Web API, JWT, MSSQL, MySQL, PostgreSQL, Postman, C, C++, Python, YOLO, Qiskit, Dart, Flutter, Git, JavaScript, TypeScript, React, jQuery, HTML5, CSS3, Bootstrap, Toastr" />
   </picture>
 </p>
 
@@ -42,8 +42,4 @@
   <a href="https://github.com/kusVeysel/KuantumProgramlama"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/px/dark/project-4.svg" /><img src="assets/px/light/project-4.svg" width="49%" alt="Kuantum Programlama" /></picture></a>
   <a href="https://github.com/kusVeysel/CocGanimetBotu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/px/dark/project-5.svg" /><img src="assets/px/light/project-5.svg" width="49%" alt="CocGanimetBotu" /></picture></a>
   <a href="https://github.com/kusVeysel/Otomasyon"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/px/dark/project-6.svg" /><img src="assets/px/light/project-6.svg" width="49%" alt="Otomasyon — OtonomSistem" /></picture></a>
-</p>
-
-<p align="center">
-  <a href="mailto:kusveysel00@gmail.com">kusveysel00@gmail.com</a> · <a href="https://github.com/kusVeysel">github.com/kusVeysel</a>
 </p>
