@@ -1,0 +1,35 @@
+name: README kareleri
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # her gun 06:17 (TR saati)
+  workflow_dispatch:        # Actions sekmesinden elle calistirma
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "assets/photo.png"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: SVG'leri uret
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate.py
+      - name: Degisiklik varsa commit'le
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/px
+          git diff --cached --quiet || git commit -m "chore: README karelerini guncelle"
+          git push
