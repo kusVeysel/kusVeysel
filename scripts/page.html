@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__ — katkılar ve projeler</title>
+<meta name="description" content="__NAME__ · __TAGLINE__">
+<style>
+:root{
+  --bg1:#f2f7ff;--bg2:#e6f0ff;--text:#16213e;--dim:#5e6b8a;--blue:#2f6bff;--blue-t:#1f4fd1;
+  --card:#ffffffcc;--line:#2f6bff33;--tip:#0e1b40;--tip-text:#e8edff;
+  --side1:#cfe0ff;--side2:#a9c6ff;--side3:#7fa7ff;--shadow:rgba(31,79,209,.22);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg1:#0e1b40;--bg2:#0b1f4d;--text:#e8edff;--dim:#9aa6cf;--blue:#4f86ff;--blue-t:#8fb2ff;
+  --card:#1a2552cc;--line:#4f86ff44;--tip:#e8f0ff;--tip-text:#0e1b40;
+  --side1:#1d3170;--side2:#172a63;--side3:#102050;--shadow:rgba(0,0,20,.55);
+}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);
+  font-family:'Segoe UI',Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  background:radial-gradient(1200px 600px at 10% -10%,#4f86ff33,transparent 60%),
+             radial-gradient(900px 500px at 100% 10%,#4aa3ff2b,transparent 60%),
+             linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+header h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.5px;
+  background:linear-gradient(90deg,var(--blue),#4aa3ff,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:6px 0 0;color:var(--dim)}
+.back{color:var(--blue-t);text-decoration:none;font-weight:600;border:1px solid var(--line);padding:9px 16px;border-radius:999px;
+  background:var(--card);transition:transform .2s,box-shadow .2s}
+.back:hover{transform:translateY(-2px);box-shadow:0 8px 20px var(--shadow)}
+h2{font-size:20px;margin:40px 0 6px}
+.hint{color:var(--dim);margin:0 0 14px;font-size:14px}
+.sky svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 28px var(--shadow))}
+.sky .theme-dark{display:none}
+@media (prefers-color-scheme:dark){.sky .theme-light{display:none}.sky .theme-dark{display:block}}
+.sky [data-d]{cursor:pointer;transition:filter .15s}
+.sky [data-d]:hover{filter:brightness(1.35) drop-shadow(0 0 5px #4f86ff)}
+#tip{position:fixed;pointer-events:none;z-index:9;background:var(--tip);color:var(--tip-text);padding:9px 13px;border-radius:12px;
+  font-size:13px;line-height:1.35;box-shadow:0 10px 26px rgba(0,0,0,.25);opacity:0;transform:translate(-50%,-110%) scale(.96);
+  transition:opacity .12s,transform .12s;white-space:nowrap}
+#tip.on{opacity:1;transform:translate(-50%,-125%) scale(1)}
+#tip b{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px;perspective:1100px}
+.card{position:relative;display:block;color:inherit;text-decoration:none;border-radius:18px;padding:22px 22px 20px;
+  background:var(--card);border:1px solid var(--line);
+  transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;
+  box-shadow:0 2px 0 var(--side1),0 4px 0 var(--side1),0 6px 0 var(--side2),0 8px 0 var(--side2),0 10px 0 var(--side3),0 22px 34px var(--shadow)}
+.card:hover{box-shadow:0 2px 0 var(--side1),0 5px 0 var(--side1),0 8px 0 var(--side2),0 11px 0 var(--side2),0 14px 0 var(--side3),0 34px 50px var(--shadow)}
+.card .top{display:flex;align-items:center;gap:12px;transform:translateZ(38px)}
+.card .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#2f6bff1f;color:var(--blue);flex:none}
+.card .ic svg{width:22px;height:22px}
+.card h3{margin:0;font-size:17px}
+.card .go{margin-left:auto;white-space:nowrap;color:var(--blue-t);font-size:12px;font-family:Consolas,monospace;opacity:.7;transition:opacity .2s,transform .2s}
+.card:hover .go{opacity:1;transform:translateX(3px)}
+.card p{margin:14px 0 14px;color:var(--text);opacity:.85;font-size:14px;line-height:1.55;transform:translateZ(22px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;transform:translateZ(28px)}
+.tags span{font:600 11.5px Consolas,monospace;color:var(--blue-t);background:#2f6bff14;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.shine{position:absolute;inset:0;border-radius:18px;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),#ffffff55,transparent 45%)}
+.card:hover .shine{opacity:1}
+@media (prefers-reduced-motion:reduce){.card,.card .go{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>__NAME__</h1><p>__TAGLINE__ · __SUB__</p></div>
+    <a class="back" href="https://github.com/__USER__">← GitHub profili</a>
+  </header>
+
+  <h2>Katkılar</h2>
+  <p class="hint">Bir çubuğun üzerine gel: o günün tarihi ve katkı sayısı görünür.</p>
+  <div class="sky">
+    <div class="theme-light">__SVG_LIGHT__</div>
+    <div class="theme-dark">__SVG_DARK__</div>
+  </div>
+
+  <h2>Projeler</h2>
+  <p class="hint">Kartların üzerinde gezin; tıklayınca repo açılır.</p>
+  <div class="grid">
+__PROJECTS__
+  </div>
+</div>
+<div id="tip"></div>
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  var fmt=new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.querySelectorAll('.sky svg').forEach(function(svg){
+    svg.addEventListener('pointermove',function(e){
+      var el=e.target.closest('[data-d]');
+      if(!el){tip.classList.remove('on');return;}
+      var p=el.getAttribute('data-d').split('-'),c=+el.getAttribute('data-c');
+      var day=fmt.format(new Date(+p[0],+p[1]-1,+p[2]));
+      tip.innerHTML=(c?'<b>'+c+'</b> katkı':'Katkı yok')+'<br>'+day;
+      tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';
+      tip.classList.add('on');
+    });
+    svg.addEventListener('pointerleave',function(){tip.classList.remove('on');});
+  });
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.card').forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',x*100+'%');card.style.setProperty('--my',y*100+'%');
+      if(!still)card.style.transform='translateY(-6px) rotateX('+((.5-y)*12).toFixed(2)+'deg) rotateY('+((x-.5)*14).toFixed(2)+'deg)';
+    });
+    card.addEventListener('pointerleave',function(){card.style.transform='';});
+  });
+})();
+</script>
+</body>
+</html>

@@ -87,7 +87,7 @@ THEMES = {
         "blue": "#2f6bff", "sky": "#4aa3ff", "purple": "#4aa3ff", "gold": "#8cc8ff",
         "blue_t": "#1f4fd1", "purple_t": "#1f5fd1", "gold_t": "#2a62c9",
         "tile": "#ffffff", "empty": "#dfe6f5", "ext": "#1c3aa8",
-        "face1": "#ffffff", "face2": "#e9f0ff", "side": .45, "gloss": .55,
+        "face1": "#ffffff", "face2": "#e9f0ff", "side": .45, "gloss": .55, "card_side": (-.15, .5),
         "blob": .26, "edge": .5, "shadow": "#1d3b9a", "shadow_op": .22,
         # portre: golge -> isik
         "levels": ["#14246b", "#1f45c4", "#2f6bff", "#6f9bff", "#b9cdff"],
@@ -101,7 +101,7 @@ THEMES = {
         "blue": "#4f86ff", "sky": "#6cc0ff", "purple": "#6cc0ff", "gold": "#a8d4ff",
         "blue_t": "#8fb2ff", "purple_t": "#9fd2ff", "gold_t": "#b5dcff",
         "tile": "#1a2552", "empty": "#25305e", "ext": "#1a2c86",
-        "face1": "#26346e", "face2": "#18224d", "side": .6, "gloss": .07,
+        "face1": "#26346e", "face2": "#18224d", "side": .6, "gloss": .07, "card_side": (-.6, -.3),
         "blob": .36, "edge": .55, "shadow": "#000020", "shadow_op": .45,
         "levels": ["#1c2c78", "#2f5fe0", "#4f86ff", "#8fb0ff", "#d6e2ff"],
         "sky0": "#22305f", "bars": ["#2d55c8", "#4a80ff", "#7fa9ff", "#c2d8ff"],
@@ -173,8 +173,9 @@ text{font-family:%(sans)s;}
 """
 
 
-def svg_open(h, w=W):
+def svg_open(h, w=W, clip=None):
     t = T
+    cw_, ch_ = clip or (w, h)
     tgw = round(w * 0.7)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <style>{CSS % {"sans": SANS, "mono": MONO}}</style>
@@ -192,7 +193,7 @@ def svg_open(h, w=W):
 <radialGradient id="ry"><stop offset="0" stop-color="{t['gold']}" stop-opacity="{t['blob'] * .6:.2f}"/><stop offset="1" stop-color="{t['gold']}" stop-opacity="0"/></radialGradient>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="{t['shadow']}" flood-opacity="{t['shadow_op']}"/></filter>
 <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<clipPath id="clip"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16"/></clipPath>
+<clipPath id="clip"><rect x="1" y="1" width="{cw_ - 2}" height="{ch_ - 2}" rx="16"/></clipPath>
 </defs>
 """
 
@@ -657,7 +658,7 @@ def build_stack():
 GUNLER = {1: "Pzt", 3: "Çar", 5: "Cum"}
 
 
-def build_skyline(days):
+def build_skyline(days, interactive=False):
     st = contrib_stats(days)
     weeks = max(x["week"] for x in days) + 1
     # hafif egim: 3D hissi kalsin ama tarih eksenleri rahat okunsun
@@ -704,8 +705,9 @@ def build_skyline(days):
             lv = 1
         A, B, C, D = P(w + g, dd + g), P(w + 1 - g, dd + g), P(w + 1 - g, dd + 1 - g), P(w + g, dd + 1 - g)
         t = 0.4 + w * 0.025 + dd * 0.04
+        data = f' data-d="{x["date"]}" data-c="{c}"' if interactive else ""
         if lv == 0:
-            out.append(f'<g class="f"{d(t)}>{poly([A, B, C, D], T["sky0"], f' stroke="{T["stroke"]}" stroke-opacity=".08" stroke-width=".6"')}</g>')
+            out.append(f'<g class="f"{data}{d(t)}>{poly([A, B, C, D], T["sky0"], f' stroke="{T["stroke"]}" stroke-opacity=".08" stroke-width=".6"')}</g>')
             continue
         z = 5 + 25 * math.log1p(c) / math.log1p(cmax)
         col = T["bars"][lv - 1]
@@ -714,7 +716,7 @@ def build_skyline(days):
         top = poly([up(A), up(B), up(C), up(D)], shade(col, .22), edge)
         front = poly([up(D), up(C), C, D], col, edge)
         right = poly([up(B), up(C), C, B], shade(col, -.32), edge)
-        out.append(f'<g class="r"{d(t)}>{front}{right}{top}</g>')
+        out.append(f'<g class="r"{data}{d(t)}>{front}{right}{top}</g>')
     out.extend(lab)
     # istatistik kartlari (tek sira)
     chips = [(f"{st['total']}", "toplam katkı · son 1 yıl"),
@@ -774,9 +776,20 @@ def card_height(p):
     return 92 + 18 * len(wrap(p["desc"], DESC_WRAP)) + 28 * len(tag_rows(p["tags"]))
 
 
+CARD_DEPTH = 9
+
+
 def build_card(p, idx, col, h):
     cw = 420
-    out = [svg_open(h, cw), panel(cw, h)]
+    pw = cw - 6  # govde saga-asagi tasar
+    lo, hi = T["card_side"]
+    out = [svg_open(h + CARD_DEPTH + 2, cw, clip=(pw, h)), '<g filter="url(#sh)">']
+    for k in range(CARD_DEPTH, 0, -1):
+        col_ = shade(T["blue"], lo + (hi - lo) * (CARD_DEPTH - k) / CARD_DEPTH)
+        out.append(f'<rect x="{1 + k * .6:.1f}" y="{1 + k}" width="{pw - 2}" height="{h - 2}" rx="16" fill="{col_}"/>')
+    out.append("</g>")
+    out.append(panel(pw, h))
+    cw = pw
     a = acc(idx)
     t = 0.2 + col * 0.15
     out.append(f'<g clip-path="url(#clip)"><rect class="g" x="0" y="0" width="{cw}" height="4" fill="url(#bd)"{d(t)}/></g>')
@@ -802,6 +815,40 @@ def build_title(title):
     h = 64
     return "".join([svg_open(h), label(30, 34, title, "folder", size=20),
                     f'<rect class="g" x="30" y="50" width="260" height="3" rx="1.5" fill="url(#bd)"{d(.3)}/>', "</svg>"])
+
+
+# ---------------------------------------------------------------- GitHub Pages: etkilesimli sayfa
+DOCS = ROOT / "docs"
+
+
+def build_page(days):
+    """docs/index.html: hover'da tarih + katki gosteren 3D grafik ve egilen 3D proje kartlari."""
+    global T
+    svgs = {}
+    for name, theme in THEMES.items():
+        T = theme
+        svg = build_skyline(days, interactive=True)
+        pre = name[0].upper() + "-"  # iki satir ici SVG ayni sayfada: id'ler cakismasin
+        svg = svg.replace('id="', f'id="{pre}').replace("url(#", f"url(#{pre}")
+        svgs[name] = svg.replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Son bir yılın katkıları" ', 1)
+    cards = []
+    for p in CONFIG["projects"]:
+        tags = "".join(f"<span>{escape(t)}</span>" for t in p["tags"])
+        ic = ICONS[p.get("icon", "folder")]
+        cards.append(
+            f'    <a class="card" href="https://github.com/{CONFIG["user"]}/{p["name"]}" target="_blank" rel="noopener">'
+            f'<div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round">{ic}</svg></span><h3>{escape(p["title"])}</h3><span class="go">repo ↗</span></div>'
+            f'<p>{escape(p["desc"])}</p><div class="tags">{tags}</div><span class="shine"></span></a>')
+    html = (ROOT / "scripts" / "page.html").read_text(encoding="utf-8")
+    for k, v in {"__SVG_LIGHT__": svgs["light"], "__SVG_DARK__": svgs["dark"], "__PROJECTS__": "\n".join(cards),
+                 "__NAME__": escape(CONFIG["full_name"]), "__TAGLINE__": escape(CONFIG["tagline"]),
+                 "__SUB__": escape(CONFIG["sub"]), "__USER__": CONFIG["user"]}.items():
+        html = html.replace(k, v)
+    DOCS.mkdir(exist_ok=True)
+    (DOCS / "index.html").write_text(html, encoding="utf-8")
+    (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"docs/index.html          {len(html) / 1024:6.1f} KB")
 
 
 # ---------------------------------------------------------------- main
@@ -834,6 +881,7 @@ def main():
             print(f"{name}/{fname:20} {len(svg) / 1024:6.1f} KB")
     for f in OUT.glob("*.svg"):
         f.unlink()  # eski tek temali surum
+    build_page(days)
 
 
 if __name__ == "__main__":
