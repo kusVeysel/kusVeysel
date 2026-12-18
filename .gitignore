@@ -1,0 +1,22 @@
+# ---------- Python (scripts/generate.py) ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---------- Ortam / gizli dosyalar ----------
+.env
+
+# ---------- İşletim sistemi ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ---------- Editör ----------
+.vscode/
+.idea/
+*.swp
+*~
