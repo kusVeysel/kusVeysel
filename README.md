@@ -43,31 +43,33 @@ public class VeyselKus
 ## 🛠️ Teknolojiler
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=cs" width="48" title="C#" alt="C#" />
-  <img src="https://skillicons.dev/icons?i=dotnet" width="48" title=".NET" alt=".NET" />
-  <img src="https://skillicons.dev/icons?i=c" width="48" title="C" alt="C" />
-  <img src="https://skillicons.dev/icons?i=cpp" width="48" title="C++" alt="C++" />
-  <img src="https://skillicons.dev/icons?i=py" width="48" title="Python" alt="Python" />
-  <img src="https://skillicons.dev/icons?i=dart" width="48" title="Dart" alt="Dart" />
-  <img src="https://skillicons.dev/icons?i=js" width="48" title="JavaScript" alt="JavaScript" />
-  <img src="https://skillicons.dev/icons?i=ts" width="48" title="TypeScript" alt="TypeScript" />
-  <br/><br/>
-  <img src="https://skillicons.dev/icons?i=html" width="48" title="HTML5" alt="HTML5" />
-  <img src="https://skillicons.dev/icons?i=css" width="48" title="CSS3" alt="CSS3" />
-  <img src="https://skillicons.dev/icons?i=bootstrap" width="48" title="Bootstrap" alt="Bootstrap" />
-  <img src="https://skillicons.dev/icons?i=react" width="48" title="React" alt="React" />
-  <img src="https://skillicons.dev/icons?i=jquery" width="48" title="jQuery" alt="jQuery" />
-  <img src="https://skillicons.dev/icons?i=mysql" width="48" title="MySQL" alt="MySQL" />
-  <img src="https://skillicons.dev/icons?i=postman" width="48" title="Postman" alt="Postman" />
-  <img src="https://skillicons.dev/icons?i=git" width="48" title="Git" alt="Git" />
-  <br/><br/>
-  <img src="assets/icons/mvc.svg" width="48" title="ASP.NET MVC" alt="ASP.NET MVC" />
-  <img src="assets/icons/webapi.svg" width="48" title="ASP.NET Web API (Swagger)" alt="ASP.NET Web API (Swagger)" />
-  <img src="assets/icons/jwt.svg" width="48" title="JWT" alt="JWT" />
-  <img src="assets/icons/mssql.svg" width="48" title="MSSQL (Microsoft SQL Server)" alt="MSSQL (Microsoft SQL Server)" />
-  <img src="assets/icons/toastr.svg" width="48" title="Toastr" alt="Toastr" />
-  <img src="assets/icons/yolo.svg" width="48" title="YOLO (Görüntü İşleme)" alt="YOLO (Görüntü İşleme)" />
-  <img src="assets/icons/qiskit.svg" width="48" title="Qiskit (Kuantum)" alt="Qiskit (Kuantum)" />
+  <img src="assets/tech/cs.svg" width="56" title="C#" alt="C#" />
+  <img src="assets/tech/dotnet.svg" width="56" title=".NET" alt=".NET" />
+  <img src="assets/tech/c.svg" width="56" title="C" alt="C" />
+  <img src="assets/tech/cpp.svg" width="56" title="C++" alt="C++" />
+  <img src="assets/tech/py.svg" width="56" title="Python" alt="Python" />
+  <img src="assets/tech/dart.svg" width="56" title="Dart" alt="Dart" />
+  <img src="assets/tech/flutter.svg" width="56" title="Flutter" alt="Flutter" />
+  <img src="assets/tech/js.svg" width="56" title="JavaScript" alt="JavaScript" />
+  <img src="assets/tech/ts.svg" width="56" title="TypeScript" alt="TypeScript" />
+  <br/>
+  <img src="assets/tech/html.svg" width="56" title="HTML5" alt="HTML5" />
+  <img src="assets/tech/css.svg" width="56" title="CSS3" alt="CSS3" />
+  <img src="assets/tech/bootstrap.svg" width="56" title="Bootstrap" alt="Bootstrap" />
+  <img src="assets/tech/react.svg" width="56" title="React" alt="React" />
+  <img src="assets/tech/jquery.svg" width="56" title="jQuery" alt="jQuery" />
+  <img src="assets/tech/mysql.svg" width="56" title="MySQL" alt="MySQL" />
+  <img src="assets/tech/postgresql.svg" width="56" title="PostgreSQL" alt="PostgreSQL" />
+  <img src="assets/tech/mssql.svg" width="56" title="MSSQL (Microsoft SQL Server)" alt="MSSQL (Microsoft SQL Server)" />
+  <br/>
+  <img src="assets/tech/postman.svg" width="56" title="Postman" alt="Postman" />
+  <img src="assets/tech/git.svg" width="56" title="Git" alt="Git" />
+  <img src="assets/tech/mvc.svg" width="56" title="ASP.NET MVC" alt="ASP.NET MVC" />
+  <img src="assets/tech/webapi.svg" width="56" title="ASP.NET Web API (Swagger)" alt="ASP.NET Web API (Swagger)" />
+  <img src="assets/tech/jwt.svg" width="56" title="JWT" alt="JWT" />
+  <img src="assets/tech/toastr.svg" width="56" title="Toastr" alt="Toastr" />
+  <img src="assets/tech/yolo.svg" width="56" title="YOLO (Görüntü İşleme)" alt="YOLO (Görüntü İşleme)" />
+  <img src="assets/tech/qiskit.svg" width="56" title="Qiskit (Kuantum)" alt="Qiskit (Kuantum)" />
 </p>
 
 ---

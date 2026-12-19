@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="148" viewBox="0 0 128 148">
+<defs>
+<linearGradient id="t-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#374380"/><stop offset="1" stop-color="#101d62"/></linearGradient>
+<linearGradient id="t-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1649"/><stop offset="1" stop-color="#070d2c"/></linearGradient>
+<linearGradient id="t-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="t-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<clipPath id="t-clip"><rect x="8" y="6" width="112" height="112" rx="26"/></clipPath>
+<filter id="t-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>
+<filter id="t-drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<ellipse cx="64.0" cy="134" rx="52.0" ry="6" fill="#000" opacity=".35" filter="url(#t-blur)"/>
+<rect x="8" y="20" width="112" height="112" rx="26" fill="url(#t-side)"/>
+<rect x="8" y="6" width="112" height="112" rx="26" fill="url(#t-face)"/>
+<g clip-path="url(#t-clip)"><ellipse cx="64.0" cy="-4" rx="87.36" ry="53.76" fill="url(#t-gloss)"/></g>
+<rect x="8.75" y="6.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="url(#t-rim)" stroke-width="1.5"/>
+<g filter="url(#t-drop)"><svg x="8" y="6" width="112" height="112" viewBox="0 0 256 256"><path fill="#fff" transform="translate(73.0,43.0) scale(4.583333333333333)" d="m12.736 7.341-.002 2.897c.012 3.953-3.188 7.177-7.098 7.171-1.553-.003-2.967-.48-4.112-1.313 2.056 3.725 5.999 6.24 10.48 6.245 6.511-.003 11.891-5.343 11.992-11.91l-.002-.027c.006-.151 0-2.951.006-3.075-.01-3.116-2.538-5.677-5.63-5.67-3.105-.006-5.645 2.54-5.634 5.683zM5.629 4.573C2.525 4.573 0 7.118 0 10.246s2.525 5.673 5.63 5.673c3.103 0 5.629-2.545 5.629-5.673s-2.526-5.673-5.63-5.673"/><text x="128" y="196" fill="#fff" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-weight="700" font-size="50" text-anchor="middle" dominant-baseline="central">YOLO</text></svg></g>
+</svg>

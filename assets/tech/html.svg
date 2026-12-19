@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="148" viewBox="0 0 128 148">
+<defs>
+<linearGradient id="t-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5056"/><stop offset="1" stop-color="#282c33"/></linearGradient>
+<linearGradient id="t-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2126"/><stop offset="1" stop-color="#121417"/></linearGradient>
+<linearGradient id="t-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="t-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<clipPath id="t-clip"><rect x="8" y="6" width="112" height="112" rx="26"/></clipPath>
+<filter id="t-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>
+<filter id="t-drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<ellipse cx="64.0" cy="134" rx="52.0" ry="6" fill="#000" opacity=".35" filter="url(#t-blur)"/>
+<rect x="8" y="20" width="112" height="112" rx="26" fill="url(#t-side)"/>
+<rect x="8" y="6" width="112" height="112" rx="26" fill="url(#t-face)"/>
+<g clip-path="url(#t-clip)"><ellipse cx="64.0" cy="-4" rx="87.36" ry="53.76" fill="url(#t-gloss)"/></g>
+<rect x="8.75" y="6.75" width="110.5" height="110.5" rx="25.25" fill="none" stroke="url(#t-rim)" stroke-width="1.5"/>
+<g filter="url(#t-drop)"><svg x="30" y="28" width="68" height="68" viewBox="0 0 128 128"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></svg></g>
+</svg>
